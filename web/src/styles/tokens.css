@@ -1,0 +1,131 @@
+/*
+  Nicholson design tokens
+  Variables only. No selectors except :root and media queries.
+  Element styles, grid and surfaces live in base.css.
+
+  Breakpoints cannot be CSS variables, so they are written out in ems
+  (1em = 16px at default browser settings). Ems keep the layout working
+  when people increase their browser text size.
+
+    xxs  0      - 29.99em   (320 - 479px)    2 columns
+    xs   30em   - 47.99em   (480 - 767px)    6 columns
+    s    48em   - 63.99em   (768 - 1023px)   6 columns
+    m    64em   - 89.99em   (1024 - 1439px)  12 columns
+    l    90em   - 110.49em  (1440 - 1767px)  12 columns
+    xl   110.5em+           (1768px+)        12 columns
+
+  Only three states actually change the grid: under 30em, 30em+, and 64em+.
+  The names stay so components can refer to them in docs.
+*/
+
+:root {
+  /* ---------------------------------------------------------------
+     1. Palette (brand colours, unchanged)
+     Do not use these directly for text pairings. Use a surface in
+     base.css (.surface--*) so the text colour is always a safe one.
+  --------------------------------------------------------------- */
+  --blue-sky: #7eafd4;
+  --red: #da525d;
+  --sunlight: #f3bc1b;
+  --greenscape: #00925f;
+  --brick: #561317;
+  --pink-clay: #fabbab;
+  --black: #1a1a1a;
+  --white: #fefefe;
+
+  /* ---------------------------------------------------------------
+     2. Text-bearing versions of red and green
+     The brand red and green fail WCAG AA for body text with either
+     black or white (4.43:1 and 4.37:1 with black). These are the
+     smallest shifts that pass AA with a little margin.
+     Black text on these: AA for body text, AAA for large text (24px+).
+     For AAA body text see DESIGN-SYSTEM.md, "Open decision".
+  --------------------------------------------------------------- */
+  --red-surface: #db5762;
+  --greenscape-surface: #009762;
+
+  /* ---------------------------------------------------------------
+     3. Spacing (4px steps, in rem)
+  --------------------------------------------------------------- */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+
+  /* ---------------------------------------------------------------
+     4. Grid (mobile first values, overridden below)
+  --------------------------------------------------------------- */
+  --site-max-width: 1900px;
+  --grid-columns: 2;
+  --grid-gutter: var(--space-3);
+  --grid-margin: var(--space-4);
+  --site-gutter: var(--grid-margin); /* old name, kept so nothing breaks */
+
+  /* ---------------------------------------------------------------
+     5. Type
+     Montserrat is loaded by the site layout.
+     Sizes below 48em are smaller than the spec so long uppercase
+     words do not overflow a 320px screen (WCAG 1.4.10 reflow).
+  --------------------------------------------------------------- */
+  --font-body: Montserrat, sans-serif;
+  --font-heading: var(--font-body);
+
+  --text-xxs: 0.75rem;
+  --text: 1rem;
+  --text-lg: 1.5rem;
+  --text-xl: 3rem;
+
+  --text-h1: 2rem;
+  --text-h2: 1.75rem;
+  --text-h3: 1.5rem;
+  --text-body: 1rem;
+  --text-small: 1rem;
+
+  --leading-body: 1.5; /* AAA: at least 1.5 inside paragraphs (1.4.8) */
+  --leading-heading: 1.2;
+  --measure: 70ch; /* AAA: no more than 80 characters per line (1.4.8) */
+  --paragraph-gap: 1.5em; /* TODO verify against 1.4.8 paragraph spacing */
+
+  /* ---------------------------------------------------------------
+     6. Interaction
+  --------------------------------------------------------------- */
+  --target-min: 2.75rem; /* 44px, AAA target size (2.5.5). AA minimum is 24px. */
+  --focus-width: 3px;
+  --focus-gap: 3px;
+
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+}
+
+@media (min-width: 30em) {
+  :root {
+    --grid-columns: 6;
+  }
+}
+
+@media (min-width: 48em) {
+  :root {
+    --text-h1: 3rem;
+    --text-h2: 2.5rem;
+    --text-h3: 2rem;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --grid-columns: 12;
+    --grid-gutter: var(--space-4);
+    --grid-margin: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

@@ -1,18 +1,3 @@
-/* Brand colours. The only place they are defined. */
-:root {
-  --blue-sky: #7eafd4;
-  --red: #da525d;
-  --sunlight: #F3BC1B;
-  --greenscape: #00925f;
-  --brick: #561317;
-  --pink-clay: #fabbab;
-  --black: #1a1a1a;
-  --white: #f7f7f7;
-
-  --site-max-width: 1900px;
-  --site-gutter: 2rem;
-}
-
 /* Page colours. The `dark` class is set on <html> by the colour mode script. */
 :root {
   --page-bg: var(--white);
@@ -22,28 +7,6 @@
 :root.dark {
   --page-bg: #1a1a1a;
   --page-text: #fff;
-}
-
-
-.montserrat-100 {
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 100;
-  font-style: normal;
-}
-
-.montserrat-400 {
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.montserrat-700 {
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 700;
-  font-style: normal;
 }
 
 body {

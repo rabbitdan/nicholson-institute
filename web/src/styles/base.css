@@ -1,0 +1,148 @@
+/*
+  Nicholson base styles
+  Uses tokens.css. Contains: element defaults, grid, focus, surfaces.
+*/
+
+/* ---------------------------------------------------------------
+   Element defaults
+--------------------------------------------------------------- */
+html {
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-size: 100%; /* never set px here, it overrides the user's text size */
+}
+
+body {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: var(--leading-heading);
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  text-transform: uppercase;
+}
+h2 {
+  font-size: var(--text-h2);
+}
+h3 {
+  font-size: var(--text-h3);
+}
+
+p {
+  max-width: var(--measure);
+  margin-block: 0 var(--paragraph-gap);
+  text-align: left; /* never justify (AAA 1.4.8) */
+}
+
+small {
+  font-size: var(--text-small);
+}
+
+/* Links keep the text colour and are always underlined, so colour is
+   never the only signal (1.4.1) and no link colour needs a contrast
+   pairing per surface. */
+a {
+  color: inherit;
+  text-decoration-color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+ a:hover {
+
+ }
+
+/* ---------------------------------------------------------------
+   Focus
+   Two-tone ring: black inside, white outside. One of the two always
+   contrasts with the surface, whatever colour it is.
+   Check in a browser on every surface before relying on it.
+--------------------------------------------------------------- */
+:focus-visible {
+  outline: var(--focus-width) solid var(--white);
+  outline-offset: var(--focus-gap);
+  box-shadow: 0 0 0 var(--focus-gap) var(--black);
+}
+
+/* ---------------------------------------------------------------
+   Grid
+--------------------------------------------------------------- */
+.grid {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  max-width: var(--site-max-width);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+
+/* ---------------------------------------------------------------
+   Surfaces
+   A surface sets background AND text colour together, so a wrong
+   pairing cannot be picked. Add a surface class to a section:
+
+     <section class="surface surface--blue-sky"> ... </section>
+
+   --surface-level is what the pairing achieves for body text.
+   check-contrast.mjs reads these blocks and fails if it is wrong.
+   --surface-accent is a colour that is safe for emphasis text.
+--------------------------------------------------------------- */
+.surface {
+  background-color: var(--surface-bg);
+  color: var(--surface-fg);
+}
+
+.surface--white {
+  --surface-bg: var(--white);
+  --surface-fg: var(--black);
+  --surface-accent: var(--brick);
+  --surface-level: AAA;
+}
+.surface--black {
+  --surface-bg: var(--black);
+  --surface-fg: var(--white);
+  --surface-accent: var(--sunlight);
+  --surface-level: AAA;
+}
+.surface--blue-sky {
+  --surface-bg: var(--blue-sky);
+  --surface-fg: var(--black);
+  --surface-level: AAA;
+}
+.surface--sunlight {
+  --surface-bg: var(--sunlight);
+  --surface-fg: var(--black);
+  --surface-level: AAA;
+}
+.surface--pink-clay {
+  --surface-bg: var(--pink-clay);
+  --surface-fg: var(--black);
+  --surface-level: AAA;
+}
+.surface--brick {
+  --surface-bg: var(--brick);
+  --surface-fg: var(--white);
+  --surface-level: AAA;
+}
+.surface--red {
+  --surface-bg: var(--red-surface);
+  --surface-fg: var(--black);
+  --surface-level: AA;
+}
+.surface--greenscape {
+  --surface-bg: var(--greenscape-surface);
+  --surface-fg: var(--black);
+  --surface-level: AA;
+}
