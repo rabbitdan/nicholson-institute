@@ -74,7 +74,26 @@ export const HOME_LANGUAGES_QUERY = defineQuery(`
   *[_type == "page" && language in $languages && slug.current == "home"].language
 `)
 
-// The blocks are projected by type. eventList only returns _key and _type for now.
+// Events. "Upcoming" is worked out when the site is built, so the site needs a rebuild to drop past events.
+export const EVENT_SLUGS_QUERY = defineQuery(`
+  *[_type == "event" && language == $language && defined(slug.current)].slug.current
+`)
+
+export const EVENT_QUERY = defineQuery(`
+  *[_type == "event" && language == $language && slug.current == $slug][0]{
+    title,
+    sector,
+    start,
+    end,
+    location,
+    description,
+    bookingUrl,
+    "image": image{alt, "url": coalesce(asset->url, "")}
+  }
+`)
+
+// The blocks are projected by type. GROQ slices must be constants, so the event list takes up to 12 (the
+// schema maximum) and the page applies the block's own limit.
 export const PAGE_QUERY = defineQuery(`
   *[_type == "page" && language == $language && slug.current == $slug][0]{
     title,
@@ -86,8 +105,17 @@ export const PAGE_QUERY = defineQuery(`
       _type == "richText" => {body},
       _type == "imageBlock" => {caption, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "fullWidthImageBlock" => {caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},
+      _type == "textMedia" => {body, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "callout" => {heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current},
+      _type == "eventList" => {
+        heading,
+        limit,
+        "events": *[
+          _type == "event" && language == $language && defined(slug.current) && end >= now()
+          && (!defined(^.sector) || sector == ^.sector)
+        ] | order(start asc)[0...12]{title, "slug": slug.current, sector, start, end, location}
+      },
       _type == "collectionHighlight" => {
         heading,
         "items": items[]->{title, "slug": slug.current, "image": images[0]{alt, "url": coalesce(asset->url, "")}}

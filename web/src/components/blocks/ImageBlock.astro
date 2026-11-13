@@ -4,15 +4,15 @@ const { image, caption } = Astro.props
 
 {
   image?.url && (
-    <figure>
-      <img src={`${image.url}?w=1200`} alt={image.alt ?? ''} loading="lazy" />
-      {caption && <figcaption>{caption}</figcaption>}
+    <figure class="image">
+      <img src={`${image.url}?w=2000`} alt={image.alt ?? ''} loading="lazy" />
+      {caption && <figcaption class="image__caption">{caption}</figcaption>}
     </figure>
   )
 }
 
 <style>
-  figure {
+  .image {
     margin: 0;
   }
 
@@ -22,7 +22,7 @@ const { image, caption } = Astro.props
     height: auto;
   }
 
-  figcaption {
+  .image__caption {
     margin-top: 0.5rem;
   }
 </style>

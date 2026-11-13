@@ -1,0 +1,116 @@
+---
+// A grid of upcoming events, one square per event. Each square links to the event page.
+// The sector only picks the colour (see DESIGN-SYSTEM.md, "Colour"); the CMS stores generic, museum or library.
+type Props = {
+  heading: string | null
+  events: { title: string; slug: string; sector: string; start: string; end: string; location: string }[] | null
+  language: string
+}
+
+const { heading, events, language } = Astro.props
+
+// TODO: confirm the sector colours with the design. The order here follows CLAUDE.md (blue, red, green).
+const surfaces: Record<string, string> = {
+  generic: 'surface--blue-sky',
+  museum: 'surface--red',
+  library: 'surface--greenscape',
+}
+
+// Dates are shown in UK time, the venue's timezone, whatever the viewer's timezone is.
+const timeZone = 'Europe/London'
+
+function formatDate(start: string) {
+  return new Date(start).toLocaleDateString(language, { weekday: 'short', day: 'numeric', month: 'long', timeZone })
+}
+
+function formatTime(start: string, end: string) {
+  const options: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: '2-digit', timeZone }
+  const time = (value: string) => new Date(value).toLocaleTimeString(language, options)
+  return `${time(start)} - ${time(end)}`
+}
+---
+
+{
+  events && events.length > 0 && (
+    <section class="events-calendar">
+      {heading && <h2>{heading}</h2>}
+      <ul>
+        {events.map((event) => (
+          <li>
+            <a href={`/${language}/events/${event.slug}`} class={`surface ${surfaces[event.sector] ?? surfaces.generic}`}>
+              <time datetime={event.start}>{formatDate(event.start)}</time>
+              <h3>{event.title}</h3>
+              <p>{formatTime(event.start, event.end)}</p>
+              <p>{event.location}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  h2 {
+    margin: 0 0 var(--space-6);
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: var(--leading-heading);
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 30em) {
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64em) {
+    ul {
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  /* The square. min-height lets it grow past square if the text is enlarged, instead of overflowing. */
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    aspect-ratio: 1;
+    min-height: min-content;
+    padding: var(--space-6);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover h3,
+  a:focus-visible h3 {
+    text-decoration: underline;
+  }
+
+  time {
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 0 0 auto;
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: var(--leading-heading);
+  }
+
+  p {
+    margin: 0;
+  }
+</style>

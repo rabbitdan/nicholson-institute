@@ -1,0 +1,99 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import { languages } from '../../../lib/languages'
+import { sanityClient } from '../../../lib/sanity'
+import { EVENT_QUERY, EVENT_SLUGS_QUERY } from '../../../lib/queries'
+
+// Only the languages that have the event get a page, so a missing translation has no URL.
+export async function getStaticPaths() {
+  const paths = await Promise.all(
+    languages.map(async (lang) => {
+      const slugs = await sanityClient.fetch(EVENT_SLUGS_QUERY, { language: lang })
+      return slugs.map((slug) => ({ params: { lang, slug } }))
+    })
+  )
+  return paths.flat()
+}
+
+const { slug } = Astro.params
+// getStaticPaths only produces the languages in the list, so this is always a string.
+const language = Astro.params.lang as string
+
+const event = await sanityClient.fetch(EVENT_QUERY, { language, slug: slug ?? '' })
+
+// Every path comes from getStaticPaths, so a missing event is a build error, not a 404.
+if (!event) throw new Error(`Event not found: ${language}/${slug}`)
+
+// Dates are shown in UK time, the venue's timezone, whatever the viewer's timezone is.
+const timeZone = 'Europe/London'
+const date = new Date(event.start).toLocaleDateString(language, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone })
+const time = (value: string) => new Date(value).toLocaleTimeString(language, { hour: 'numeric', minute: '2-digit', timeZone })
+---
+
+<Layout title={event.title} language={language}>
+  <article class="event">
+    <div class="text">
+      <h1>{event.title}</h1>
+      <p class="when"><time datetime={event.start}>{date}</time>, {time(event.start)} - {time(event.end)}</p>
+      <p class="where">{event.location}</p>
+      {event.description && <p class="description">{event.description}</p>}
+      {event.bookingUrl && <p><a class="booking" href={event.bookingUrl}>Book this event</a></p>}
+    </div>
+    {event.image?.url && <img src={`${event.image.url}?w=1200`} alt={event.image.alt ?? ''} />}
+  </article>
+</Layout>
+
+<style>
+  .event {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-block: 3rem;
+  }
+
+  @media (min-width: 64em) {
+    .event {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+  }
+
+  .when {
+    margin: 1rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .where {
+    margin: 0.5rem 0 0;
+  }
+
+  .description {
+    margin: 1.5rem 0 0;
+    white-space: pre-line;
+  }
+
+  .booking {
+    display: inline-block;
+    min-height: var(--target-min);
+    margin-top: 1.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--black);
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+</style>

@@ -15,6 +15,7 @@ import {homeHero, homeHeroItem} from './objects/homeHero'
 import {imageBlock} from './objects/imageBlock'
 import {navLink} from './objects/navLink'
 import {richText} from './objects/richText'
+import {textMedia} from './objects/textMedia'
 import {seo} from './objects/seo'
 
 export const schemaTypes = [
@@ -31,6 +32,7 @@ export const schemaTypes = [
   richText,
   imageBlock,
   fullWidthImageBlock,
+  textMedia,
   callout,
   ctaButton,
   collectionHighlight,

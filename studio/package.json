@@ -18,10 +18,10 @@
   "dependencies": {
     "@sanity/document-internationalization": "^6.2.41",
     "@sanity/language-filter": "^5.0.23",
-    "@sanity/vision": "^6.20.0",
+    "@sanity/vision": "^6.23.0",
     "react": "^19.1",
     "react-dom": "^19.1",
-    "sanity": "^6.20.0",
+    "sanity": "^6.23.0",
     "sanity-plugin-internationalized-array": "^5.3.6",
     "styled-components": "^6.1.18"
   },

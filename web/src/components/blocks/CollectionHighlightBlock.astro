@@ -1,6 +1,6 @@
 ---
-// A row of collection items shown as images (Figma "related items"). The design has no captions,
-// so the item title is only used as the link's accessible name when the image has no alt text.
+// A row of collection items shown as images (Figma "related items"). The item title sits on the
+// image as a caption, in the same style as the full width image block.
 type Props = {
   heading: string | null
   items: { title: string; slug: string; image: { alt: string | null; url: string } | null }[] | null
@@ -17,7 +17,8 @@ const { heading, items, language } = Astro.props
       <ul>
         {items.map((item) => (
           <li>
-            <a href={`/${language}/collection/${item.slug}`}>
+            <a href={`/${language}/collection/${item.slug}`}
+                class="image-link">
               {item.image?.url && (
                 <img
                   src={`${item.image.url}?w=1000&h=750&fit=crop`}
@@ -27,6 +28,7 @@ const { heading, items, language } = Astro.props
                   loading="lazy"
                 />
               )}
+              <span class="caption">{item.title}</span>
             </a>
           </li>
         ))}
@@ -39,8 +41,9 @@ const { heading, items, language } = Astro.props
   h2 {
     margin: 0 0 var(--space-6);
     font-size: var(--text-h3);
-    font-weight: 600;
+    font-weight: 700;
     line-height: var(--leading-heading);
+    text-transform: uppercase;
   }
 
   ul {
@@ -66,8 +69,34 @@ const { heading, items, language } = Astro.props
     }
   }
 
-  a {
+  .image-link {
+    position: relative;
     display: block;
+  }
+
+  .image-link:hover .caption {
+      background: color-mix(in srgb, var(--black) 95%, transparent);
+      border: 0.75rem solid var(--red);
+      box-shadow: 0 0 0 1rem color-mix(in srgb, var(--black) 95%, transparent);
+      color: var(--red);
+  }
+
+  .caption {
+      position: absolute;
+      max-width: calc(100% - 2 * var(--space-4));
+      padding: var(--space-2) var(--space-3);
+      background: color-mix(in srgb, var(--black) 50%, transparent);
+      border: 0.75rem solid var(--white);
+      color: var(--white);
+      font-size: var(--text);
+      font-weight: bold;
+      text-transform: uppercase;
+      box-shadow: 0 0 0 1rem color-mix(in srgb, var(--black) 50%, transparent);
+      height: 7rem;
+      width: 7rem;
+      margin: 2rem;
+      bottom: 0;
+      right: 0;
   }
 
   img {

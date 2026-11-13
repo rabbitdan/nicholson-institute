@@ -16,7 +16,7 @@
   "dependencies": {
     "@astrojs/vue": "^7.1.2",
     "@sanity/client": "^8.11.0",
-    "astro": "^7.4.2",
+    "astro": "^7.4.8",
     "groq": "^6.20.0",
     "vue": "^3.5.44"
   },

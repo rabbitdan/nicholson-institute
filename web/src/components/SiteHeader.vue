@@ -208,7 +208,7 @@ function onPickerFocusout(event: FocusEvent) {
   justify-content: space-between;
   gap: var(--space-6);
   min-height: 3rem;
-  min-width: 10rem;
+  min-width: 10.5rem;
   padding: 0 var(--space-6);
   border: 0;
   background: var(--blue-sky);
@@ -226,6 +226,10 @@ function onPickerFocusout(event: FocusEvent) {
 .chevron {
   width: 1.5rem;
   height: auto;
+}
+
+.picker-button[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
 }
 
 .picker-list {

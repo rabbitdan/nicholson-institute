@@ -61,6 +61,13 @@ export const collectionItem = defineType({
       validation: (rule) => rule.unique(),
     }),
     defineField({
+      name: 'relatedItems',
+      type: 'array',
+      of: [defineArrayMember({type: 'reference', to: [{type: 'collectionItem'}]})],
+      description: 'Other collection items to show alongside this one.',
+      validation: (rule) => rule.unique(),
+    }),
+    defineField({
       name: 'longDescription',
       type: 'array',
       of: [restrictedBlock],

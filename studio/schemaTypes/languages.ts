@@ -7,4 +7,4 @@ export const languages = [
 ]
 
 // Document types that get one document per language.
-export const translatedTypes = ['page', 'event', 'collectionItem', 'collectionIndex', 'tag', 'header', 'footer']
+export const translatedTypes = ['page', 'legalPage', 'event', 'collectionItem', 'collectionIndex', 'tag', 'header', 'footer']
