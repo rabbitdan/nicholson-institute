@@ -91,7 +91,7 @@ function linkTo(link: NavLink) {
 <style scoped>
 /* White on Brick is very high contrast (about 14:1, to be recorded in docs/contrast.md). */
 .site-footer {
-  background: var(--brick);
+  background: var(--black);
   color: var(--white);
   padding: 2rem;
 }
@@ -121,7 +121,7 @@ function linkTo(link: NavLink) {
 .link-list {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;

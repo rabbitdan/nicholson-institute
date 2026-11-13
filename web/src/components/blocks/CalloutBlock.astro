@@ -1,43 +1,45 @@
 ---
-const { heading, text, image } = Astro.props
+// Full width panel with a centred key message (Figma "full width callout panel").
+// TODO: the design has no heading and no image. The heading is shown small above the message and the
+// image is not rendered, until the design says where they go. `image` is still passed in by PageView.
+const { heading, text } = Astro.props
 ---
 
-<aside class="callout">
-  {image?.url && <img src={`${image.url}?w=600`} alt={image.alt ?? ''} loading="lazy" />}
-  <div>
-    <h2>{heading}</h2>
-    <p>{text}</p>
-  </div>
+<aside class="callout surface surface--blue-sky">
+  <h2>{heading}</h2>
+  <p>{text}</p>
 </aside>
 
 <style>
+  /* Spans the whole page, past the side padding of .site. */
   .callout {
     display: grid;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    border: 3px solid currentColor;
+    justify-items: center;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--grid-margin);
+    text-align: center;
   }
 
-  @media (min-width: 48rem) {
-    .callout:has(img) {
-      grid-template-columns: 1fr 2fr;
-      align-items: center;
+  @media (min-width: 48em) {
+    .callout {
+      padding: 3.75rem; /* 60px in the design */
     }
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
   }
 
   h2 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: var(--text-h3);
     font-weight: 700;
   }
 
+  /* 40px bold at 48em and up, the h2 size token. Line height 1.2 gives the design's 48px. */
   p {
-    margin: 0.5rem 0 0;
+    max-width: 67.5rem; /* 1080px in the design */
+    margin: 0;
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: var(--leading-heading);
+    text-align: center;
+    overflow-wrap: break-word;
   }
 </style>

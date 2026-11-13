@@ -51,19 +51,17 @@ function onPickerFocusout(event: FocusEvent) {
 </script>
 
 <template>
-  <header class="site-header montserrat-400">
+  <header class="site-header">
     <a
       :href="`/${language}`"
       class="logo"
     >
-      <span class="logo-crop">
-        <img
-          :src="logo.src"
-          alt="The Nicholson Institute: Library, Museum, Art Gallery. Home"
-          width="1391"
-          height="702"
-        >
-      </span>
+      <img
+        :src="logo.src"
+        alt="The Nicholson Institute: Library, Museum, Art Gallery. Home"
+        width="987"
+        height="339"
+      >
     </a>
 
     <div class="header-right">
@@ -119,7 +117,7 @@ function onPickerFocusout(event: FocusEvent) {
               :href="switchTo(item.id)"
               :lang="item.id"
               :aria-current="item.id === language ? 'true' : undefined"
-              class="nav-link montserrat-700"
+              class="nav-link"
             >
               {{ item.title }}
             </a>
@@ -141,6 +139,7 @@ function onPickerFocusout(event: FocusEvent) {
   gap: 1rem 2rem;
   background: var(--page-bg);
   color: var(--page-text);
+  padding: var(--space-6) 0;
 }
 
 .logo {
@@ -160,35 +159,24 @@ function onPickerFocusout(event: FocusEvent) {
   background: var(--white);
 }
 
-/* The exported logo has a little padding; this matches the crop in the design. */
-.logo-crop {
+.logo img {
   display: block;
-  position: relative;
-  aspect-ratio: 419 / 211;
-  overflow: hidden;
-}
-
-.logo-crop img {
-  position: absolute;
-  left: 0.95%;
-  top: -5.32%;
   width: 100%;
-  height: 100.22%;
-  max-width: none;
+  height: auto;
 }
 
 .header-right {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 2.5rem;
+  gap: var(--space-4) var(--space-6);
   margin-inline-start: auto;
 }
 
 .nav-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 2.5rem;
+  gap: var(--space-3) var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -196,8 +184,8 @@ function onPickerFocusout(event: FocusEvent) {
 
 .nav-link {
   display: inline-block;
-  padding: 0.75rem 0;
-  font-size: 1.5rem;
+  padding: var(--space-3);
+  font-size: var(--text-lg);
   font-weight: 700;
   color: inherit;
   text-decoration: none;
@@ -205,8 +193,7 @@ function onPickerFocusout(event: FocusEvent) {
 }
 
 .nav-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  background-color: var(--sunlight);
 }
 
 .picker {
@@ -218,21 +205,22 @@ function onPickerFocusout(event: FocusEvent) {
 .picker-button {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  min-height: 44px;
-  padding: 0 1.25rem;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: 3rem;
+  min-width: 10rem;
+  padding: 0 var(--space-6);
   border: 0;
   background: var(--blue-sky);
-  color: #000;
+  color: var(--black);
   font: inherit;
-  font-size: 1.5rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   cursor: pointer;
 }
 
 .picker-button:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  text-decoration: none;
 }
 
 .chevron {
@@ -256,17 +244,22 @@ function onPickerFocusout(event: FocusEvent) {
   display: block;
   padding: 0.75rem 1.25rem;
   color: #000;
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.picker-list a:hover,
-.picker-list a[aria-current] {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+.picker-list a:hover {
+  background-color: var(--black);
+  color: var(--white);
 }
+
+.picker-list a[aria-current] {
+  background-color: var(--black);
+  color: var(--blue-sky);
+}
+
 
 .visually-hidden {
   position: absolute;
