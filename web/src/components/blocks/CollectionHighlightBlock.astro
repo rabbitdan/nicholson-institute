@@ -1,0 +1,80 @@
+---
+// A row of collection items shown as images (Figma "related items"). The design has no captions,
+// so the item title is only used as the link's accessible name when the image has no alt text.
+type Props = {
+  heading: string | null
+  items: { title: string; slug: string; image: { alt: string | null; url: string } | null }[] | null
+  language: string
+}
+
+const { heading, items, language } = Astro.props
+---
+
+{
+  items && items.length > 0 && (
+    <section class="highlights">
+      {heading && <h2>{heading}</h2>}
+      <ul>
+        {items.map((item) => (
+          <li>
+            <a href={`/${language}/collection/${item.slug}`}>
+              {item.image?.url && (
+                <img
+                  src={`${item.image.url}?w=1000&h=750&fit=crop`}
+                  alt={item.image.alt || item.title}
+                  width="500"
+                  height="375"
+                  loading="lazy"
+                />
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  h2 {
+    margin: 0 0 var(--space-6);
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 30em) {
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Three across at 64em and up, with the 4rem gap of the design (67px). */
+  @media (min-width: 64em) {
+    ul {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-16);
+    }
+  }
+
+  a {
+    display: block;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3; /* 500 x 375 in the design */
+    object-fit: cover;
+  }
+</style>

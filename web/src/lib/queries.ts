@@ -74,7 +74,7 @@ export const HOME_LANGUAGES_QUERY = defineQuery(`
   *[_type == "page" && language in $languages && slug.current == "home"].language
 `)
 
-// The blocks are projected by type. collectionHighlight and eventList only return _key and _type for now.
+// The blocks are projected by type. eventList only returns _key and _type for now.
 export const PAGE_QUERY = defineQuery(`
   *[_type == "page" && language == $language && slug.current == $slug][0]{
     title,
@@ -85,8 +85,13 @@ export const PAGE_QUERY = defineQuery(`
       _type,
       _type == "richText" => {body},
       _type == "imageBlock" => {caption, "image": image{alt, "url": coalesce(asset->url, "")}},
+      _type == "fullWidthImageBlock" => {"image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "callout" => {heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},
-      _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current}
+      _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current},
+      _type == "collectionHighlight" => {
+        heading,
+        "items": items[]->{title, "slug": slug.current, "image": images[0]{alt, "url": coalesce(asset->url, "")}}
+      }
     }
   }
 `)

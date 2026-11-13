@@ -10,6 +10,7 @@ import {callout} from './objects/callout'
 import {collectionHighlight} from './objects/collectionHighlight'
 import {ctaButton} from './objects/ctaButton'
 import {eventList} from './objects/eventList'
+import {fullWidthImageBlock} from './objects/fullWidthImageBlock'
 import {homeHero, homeHeroItem} from './objects/homeHero'
 import {imageBlock} from './objects/imageBlock'
 import {navLink} from './objects/navLink'
@@ -29,6 +30,7 @@ export const schemaTypes = [
   // page blocks
   richText,
   imageBlock,
+  fullWidthImageBlock,
   callout,
   ctaButton,
   collectionHighlight,

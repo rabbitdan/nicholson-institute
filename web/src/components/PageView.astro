@@ -1,8 +1,10 @@
 ---
 import RichTextBlock from './blocks/RichTextBlock.astro'
 import ImageBlock from './blocks/ImageBlock.astro'
+import FullWidthImageBlock from './blocks/FullWidthImageBlock.astro'
 import CalloutBlock from './blocks/CalloutBlock.astro'
 import CtaButton from './blocks/CtaButton.astro'
+import CollectionHighlightBlock from './blocks/CollectionHighlightBlock.astro'
 import type { PAGE_QUERY_RESULT } from '../../sanity.types'
 
 // The body of a page document. Used by the home page and by every other page.
@@ -24,10 +26,14 @@ const { page, language } = Astro.props
           return <RichTextBlock body={block.body} />
         case 'imageBlock':
           return <ImageBlock image={block.image} caption={block.caption} />
+        case 'fullWidthImageBlock':
+          return <FullWidthImageBlock image={block.image} />
         case 'callout':
           return <CalloutBlock heading={block.heading} text={block.text} image={block.image} />
         case 'ctaButton':
           return <CtaButton label={block.label} linkType={block.linkType} url={block.url} slug={block.slug} language={language} />
+        case 'collectionHighlight':
+          return <CollectionHighlightBlock heading={block.heading} items={block.items} language={language} />
       }
     })
   }

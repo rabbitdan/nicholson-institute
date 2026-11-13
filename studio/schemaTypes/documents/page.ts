@@ -17,6 +17,7 @@ export const page = defineType({
       of: [
         defineArrayMember({type: 'richText'}),
         defineArrayMember({type: 'imageBlock'}),
+        defineArrayMember({type: 'fullWidthImageBlock'}),
         defineArrayMember({type: 'callout'}),
         defineArrayMember({type: 'ctaButton'}),
         defineArrayMember({type: 'collectionHighlight'}),

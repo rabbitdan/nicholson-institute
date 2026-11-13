@@ -172,6 +172,18 @@ export type Callout = {
   };
 };
 
+export type FullWidthImageBlock = {
+  _type: "fullWidthImageBlock";
+  image: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    _type: "image";
+  };
+};
+
 export type ImageBlock = {
   _type: "imageBlock";
   image: {
@@ -474,6 +486,9 @@ export type Page = {
       } & ImageBlock)
     | ({
         _key: string;
+      } & FullWidthImageBlock)
+    | ({
+        _key: string;
       } & Callout)
     | ({
         _key: string;
@@ -608,6 +623,7 @@ export type AllSanitySchemaTypes =
   | CollectionHighlight
   | CtaButton
   | Callout
+  | FullWidthImageBlock
   | ImageBlock
   | RichText
   | TranslationMetadata
@@ -751,7 +767,7 @@ export type HOME_LANGUAGES_QUERY_RESULT = Array<string | null>;
 
 // Source: ../web/src/lib/queries.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && language == $language && slug.current == $slug][0]{    title,    sector,    "hero": hero{alt, "url": coalesce(asset->url, "")},    content[]{      _key,      _type,      _type == "richText" => {body},      _type == "imageBlock" => {caption, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "callout" => {heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current}    }  }
+// Query: *[_type == "page" && language == $language && slug.current == $slug][0]{    title,    sector,    "hero": hero{alt, "url": coalesce(asset->url, "")},    content[]{      _key,      _type,      _type == "richText" => {body},      _type == "imageBlock" => {caption, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "fullWidthImageBlock" => {"image": image{alt, "url": coalesce(asset->url, "")}},      _type == "callout" => {heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current},      _type == "collectionHighlight" => {        heading,        "items": items[]->{title, "slug": slug.current, "image": images[0]{alt, "url": coalesce(asset->url, "")}}      }    }  }
 export type PAGE_QUERY_RESULT = {
   title: string;
   sector: "generic" | "library" | "museum";
@@ -773,6 +789,15 @@ export type PAGE_QUERY_RESULT = {
     | {
         _key: string;
         _type: "collectionHighlight";
+        heading: string | null;
+        items: Array<{
+          title: string;
+          slug: string;
+          image: {
+            alt: string;
+            url: string | "";
+          } | null;
+        }>;
       }
     | {
         _key: string;
@@ -785,6 +810,14 @@ export type PAGE_QUERY_RESULT = {
     | {
         _key: string;
         _type: "eventList";
+      }
+    | {
+        _key: string;
+        _type: "fullWidthImageBlock";
+        image: {
+          alt: string;
+          url: string | "";
+        };
       }
     | {
         _key: string;
@@ -865,7 +898,7 @@ declare global {
     '\n  *[_type == "collectionItem" && language == $language && defined(slug.current)] | order(title asc){\n    title,\n    "slug": slug.current,\n    shortDescription,\n    date,\n    author,\n    "tags": tags[]->{title, "slug": slug.current},\n    "image": images[0]{alt, "url": coalesce(asset->url, "")}\n  }\n': COLLECTION_ITEMS_QUERY_RESULT;
     '\n  *[_type == "page" && language in $languages && defined(slug.current) && !(slug.current in ["collection", "home"])]{\n    language,\n    "slug": slug.current\n  }\n': PAGE_PATHS_QUERY_RESULT;
     '\n  *[_type == "page" && language in $languages && slug.current == "home"].language\n': HOME_LANGUAGES_QUERY_RESULT;
-    '\n  *[_type == "page" && language == $language && slug.current == $slug][0]{\n    title,\n    sector,\n    "hero": hero{alt, "url": coalesce(asset->url, "")},\n    content[]{\n      _key,\n      _type,\n      _type == "richText" => {body},\n      _type == "imageBlock" => {caption, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "callout" => {heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current}\n    }\n  }\n': PAGE_QUERY_RESULT;
+    '\n  *[_type == "page" && language == $language && slug.current == $slug][0]{\n    title,\n    sector,\n    "hero": hero{alt, "url": coalesce(asset->url, "")},\n    content[]{\n      _key,\n      _type,\n      _type == "richText" => {body},\n      _type == "imageBlock" => {caption, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "fullWidthImageBlock" => {"image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "callout" => {heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current},\n      _type == "collectionHighlight" => {\n        heading,\n        "items": items[]->{title, "slug": slug.current, "image": images[0]{alt, "url": coalesce(asset->url, "")}}\n      }\n    }\n  }\n': PAGE_QUERY_RESULT;
     '\n  *[_type == "legalPage" && language in $languages && defined(slug.current)]{\n    language,\n    "slug": slug.current\n  }\n': LEGAL_PAGE_PATHS_QUERY_RESULT;
     '\n  *[_type == "legalPage" && language == $language && slug.current == $slug][0]{\n    title,\n    body,\n    "pdfUrl": pdf.asset->url\n  }\n': LEGAL_PAGE_QUERY_RESULT;
   }
