@@ -1,19 +1,22 @@
 ---
 // Full width image panel (Figma "nicholson-wide-exhibition"). Spans the page edge to edge.
-const { image } = Astro.props
+// The caption sits in one of the four corners, chosen in the Studio.
+const { image, caption, position } = Astro.props
 ---
 
 {
   image?.url && (
-    <div class="full-width-image">
+    <figure class="full-width-image">
       <img src={`${image.url}?w=2000`} alt={image.alt ?? ''} loading="lazy" />
-
-    </div>
+      {caption && <figcaption class={`caption caption--${position ?? 'bottom-left'}`}>{caption}</figcaption>}
+    </figure>
   )
 }
 
 <style>
   .full-width-image {
+    position: relative;
+    margin: 0;
     aspect-ratio: 1024 / 540; /* the proportions in the design */
   }
 
@@ -22,5 +25,34 @@ const { image } = Astro.props
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .caption {
+    position: absolute;
+    max-width: calc(100% - 2 * var(--space-4));
+    padding: var(--space-2) var(--space-3);
+    background: var(--black);
+    color: var(--white);
+    font-size: var(--text-small);
+  }
+
+  .caption--top-left,
+  .caption--top-right {
+    top: var(--space-4);
+  }
+
+  .caption--bottom-left,
+  .caption--bottom-right {
+    bottom: var(--space-4);
+  }
+
+  .caption--top-left,
+  .caption--bottom-left {
+    left: var(--space-4);
+  }
+
+  .caption--top-right,
+  .caption--bottom-right {
+    right: var(--space-4);
   }
 </style>

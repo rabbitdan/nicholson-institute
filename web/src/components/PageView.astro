@@ -27,7 +27,7 @@ const { page, language } = Astro.props
         case 'imageBlock':
           return <ImageBlock image={block.image} caption={block.caption} />
         case 'fullWidthImageBlock':
-          return <FullWidthImageBlock image={block.image} />
+          return <FullWidthImageBlock image={block.image} caption={block.caption} position={block.captionPosition} />
         case 'callout':
           return <CalloutBlock heading={block.heading} text={block.text} image={block.image} />
         case 'ctaButton':
