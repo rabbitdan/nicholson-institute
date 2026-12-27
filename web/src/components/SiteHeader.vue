@@ -155,8 +155,13 @@ function onPickerFocusout(event: FocusEvent) {
   outline-offset: 3px;
 }
 
-:global(.dark) .logo {
+.dark .logo {
   background: var(--white);
+}
+
+/* After the dark rule, so hover wins in both modes. */
+.logo:hover {
+  background-color: var(--sunlight);
 }
 
 .logo img {

@@ -119,9 +119,19 @@ function linkTo(link: NavLink) {
   height: auto;
 }
 
+.logo:hover {
+  background-color: var(--sunlight);
+}
+
+/* The footer logo is white, so turn it black on yellow. */
+.logo:hover img {
+  filter: brightness(0);
+}
+
 .link-list {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-1);
   margin: 0;
   padding: 0;
@@ -130,14 +140,15 @@ function linkTo(link: NavLink) {
 
 .link-list a {
   display: inline-block;
-  padding: 0.5rem 0;
+  padding: var(--space-2) var(--space-3);
+  margin-inline: calc(-1 * var(--space-3));
   color: inherit;
   text-decoration: none;
 }
 
 .link-list a:hover {
-  text-decoration: none;
-  text-underline-offset: 0.25em;
+  background-color: var(--sunlight);
+  color: var(--black);
 }
 
 .address {
