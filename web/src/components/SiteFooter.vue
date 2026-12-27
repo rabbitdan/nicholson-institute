@@ -94,6 +94,7 @@ function linkTo(link: NavLink) {
   background: var(--black);
   color: var(--white);
   padding: 2rem;
+  margin-block-end: var(--site-gutter);
 }
 .site-footer .row {
   display: grid;
