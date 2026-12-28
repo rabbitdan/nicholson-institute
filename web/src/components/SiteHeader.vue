@@ -94,7 +94,7 @@ function onPickerFocusout(event: FocusEvent) {
           @click="pickerOpen = !pickerOpen"
         >
           <span aria-hidden="true">{{ language.toUpperCase() }}</span>
-          <span class="visually-hidden">Language: English. Change language</span>
+          <span class="visually-hidden">Language: {{ languages.find((item) => item.id === language)?.title }}. Change language</span>
           <img
             :src="chevron.src"
             alt=""

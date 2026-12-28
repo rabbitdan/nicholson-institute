@@ -18,6 +18,8 @@ const { image, caption, position } = Astro.props
     position: relative;
     margin: 0;
     aspect-ratio: 1024 / 400; /* the proportions in the design */
+    width: 100%;
+    min-height: 21rem; /* room for the caption box and its offsets on narrow screens */
   }
 
   img {
@@ -29,18 +31,25 @@ const { image, caption, position } = Astro.props
 
   .caption {
     position: absolute;
-    max-width: calc(100% - 2 * var(--space-4));
+    max-width: calc(100% - 7.5rem); /* padding, border, margin and offset, so the box stays on the image */
     padding: var(--space-2) var(--space-3);
-    background: color-mix(in srgb, var(--black) 50%, transparent);
+    background: color-mix(in srgb, var(--black) 75%, transparent);
       border: 1rem solid var(--white);
     color: var(--white);
     font-size: var(--text-lg);
       font-weight: bold;
       text-transform: uppercase;
-      box-shadow: 0 0 0 1rem color-mix(in srgb, var(--black) 50%, transparent);
+      box-shadow: 0 0 0 1rem color-mix(in srgb, var(--black) 75%, transparent);
     height: 15rem;
     width: 15rem;
       margin: 2rem;
+  }
+
+  @media (max-width: 30em) {
+    .caption {
+      margin: 1rem;
+      font-size: var(--text);
+    }
   }
 
   .caption--top-left,

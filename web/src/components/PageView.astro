@@ -53,6 +53,8 @@ const startsWithHero = page.content?.[0]?._type === 'pageHero'
 <style>
   .page {
     display: grid;
+    /* Without this a wide block stretches the column past a phone screen. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
     padding-block: 3rem;
   }
