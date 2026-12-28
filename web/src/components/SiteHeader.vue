@@ -139,7 +139,7 @@ function onPickerFocusout(event: FocusEvent) {
   gap: 1rem 2rem;
   background: var(--page-bg);
   color: var(--page-text);
-  padding: var(--space-2) 0;
+  padding: 0 0 var(--space-2);
 }
 
 .logo {
@@ -147,9 +147,9 @@ function onPickerFocusout(event: FocusEvent) {
   position: relative;
   isolation: isolate;
   width: clamp(10rem, 30vw, 22rem);
-  padding: var(--space-4);
-  /* Padding overflows into the page gutter so the artwork lines up with the content. */
-  margin-inline-start: calc(-1 * var(--space-4));
+  /* Equal to the gutter, so the space around the artwork matches the screen edge on the left. */
+  padding: var(--site-gutter);
+  margin-inline-start: calc(-1 * var(--site-gutter));
 }
 
 .logo:focus-visible,
