@@ -144,8 +144,6 @@ function onPickerFocusout(event: FocusEvent) {
 
 .logo {
   display: block;
-  position: relative;
-  isolation: isolate;
   width: clamp(10rem, 30vw, 22rem);
   /* Equal to the gutter, so the space around the artwork matches the screen edge on the left. */
   padding: var(--site-gutter);
@@ -166,18 +164,6 @@ function onPickerFocusout(event: FocusEvent) {
 
 /* After the dark rule, so hover wins in both modes. */
 .logo:hover {
-  background-color: var(--greenscape-hover);
-}
-
-/* Carries the hover colour to the top and left screen edges; overflow that way never scrolls. */
-.logo:hover::before {
-  content: "";
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-end: 0;
-  z-index: -1; /* behind the artwork */
-  width: calc(100% + 100vw);
-  height: calc(100% + 100vh);
   background-color: var(--greenscape-hover);
 }
 
