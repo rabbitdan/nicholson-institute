@@ -120,12 +120,7 @@ function linkTo(link: NavLink) {
 }
 
 .logo:hover {
-  background-color: var(--sunlight);
-}
-
-/* The footer logo is white, so turn it black on yellow. */
-.logo:hover img {
-  filter: brightness(0);
+  background-color: var(--greenscape-hover);
 }
 
 .link-list {
@@ -147,8 +142,8 @@ function linkTo(link: NavLink) {
 }
 
 .link-list a:hover {
-  background-color: var(--sunlight);
-  color: var(--black);
+  background-color: var(--greenscape-hover);
+  color: var(--white);
 }
 
 .address {

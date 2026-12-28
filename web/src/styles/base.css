@@ -42,6 +42,7 @@ h2 {
 }
 h3 {
   font-size: var(--text-h3);
+  margin: 0 0 var(--paragraph-gap) 0;
 }
 
 p {
@@ -64,9 +65,14 @@ a {
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
- a:hover {
-
- }
+/* Text links only: buttons and cards keep their own styles. */
+a:not(.button, .booking, .surface, .items a) {
+  font-weight: 700;
+}
+a:not(.button, .booking, .surface, .items a):hover {
+  background-color: var(--greenscape-hover);
+  color: var(--white);
+}
 
 /* ---------------------------------------------------------------
    Focus

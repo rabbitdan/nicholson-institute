@@ -139,12 +139,13 @@ function onPickerFocusout(event: FocusEvent) {
   gap: 1rem 2rem;
   background: var(--page-bg);
   color: var(--page-text);
-  padding: var(--space-6) 0;
+  padding: var(--space-2) 0;
 }
 
 .logo {
   display: block;
   width: clamp(10rem, 30vw, 22rem);
+  padding: var(--space-4);
 }
 
 .logo:focus-visible,
@@ -161,7 +162,12 @@ function onPickerFocusout(event: FocusEvent) {
 
 /* After the dark rule, so hover wins in both modes. */
 .logo:hover {
-  background-color: var(--sunlight);
+  background-color: var(--greenscape-hover);
+}
+
+/* White logo on green. */
+.logo:hover img {
+  filter: brightness(0) invert(1);
 }
 
 .logo img {
@@ -198,7 +204,8 @@ function onPickerFocusout(event: FocusEvent) {
 }
 
 .nav-link:hover {
-  background-color: var(--sunlight);
+  background-color: var(--greenscape-hover);
+  color: var(--white);
 }
 
 .picker {

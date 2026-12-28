@@ -43,6 +43,9 @@
   --------------------------------------------------------------- */
   --red-surface: #db5762;
   --greenscape-surface: #009762;
+  /* Darkened greenscape for white text (link hover): 4.63:1, AA. */
+  /*--greenscape-hover: #008557;*/
+  --greenscape-hover: #006542;
 
   /* ---------------------------------------------------------------
      3. Spacing (4px steps, in rem)
