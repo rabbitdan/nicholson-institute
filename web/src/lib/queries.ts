@@ -103,6 +103,12 @@ export const PAGE_QUERY = defineQuery(`
       _key,
       _type,
       _type == "richText" => {body},
+      _type == "pageHero" => {
+        heading,
+        position,
+        "image": image{alt, "url": coalesce(asset->url, "")},
+        "link": link[0]{label, linkType, url, "slug": internal->slug.current}
+      },
       _type == "imageBlock" => {caption, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "fullWidthImageBlock" => {caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "textMedia" => {body, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},

@@ -14,6 +14,7 @@ import {fullWidthImageBlock} from './objects/fullWidthImageBlock'
 import {homeHero, homeHeroItem} from './objects/homeHero'
 import {imageBlock} from './objects/imageBlock'
 import {navLink} from './objects/navLink'
+import {pageHero} from './objects/pageHero'
 import {richText} from './objects/richText'
 import {textMedia} from './objects/textMedia'
 import {seo} from './objects/seo'
@@ -29,6 +30,7 @@ export const schemaTypes = [
   header,
   footer,
   // page blocks
+  pageHero,
   richText,
   imageBlock,
   fullWidthImageBlock,

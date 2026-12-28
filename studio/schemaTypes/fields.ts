@@ -67,3 +67,11 @@ export const imageField = (name: string, title: string, description?: string) =>
     options: {hotspot: true},
     fields: [altTextField],
   })
+
+// The corner of an image that a caption or text box sits in.
+export const cornerOptions = [
+  {title: 'Top left', value: 'top-left'},
+  {title: 'Top right', value: 'top-right'},
+  {title: 'Bottom left', value: 'bottom-left'},
+  {title: 'Bottom right', value: 'bottom-right'},
+]

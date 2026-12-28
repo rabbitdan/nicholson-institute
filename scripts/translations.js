@@ -41,6 +41,7 @@ const TRANSLATED_FIELDS = {
   seo: ['title', 'description'],
   image: ['alt'],
   file: ['title'],
+  pageHero: ['heading'],
   callout: ['heading', 'text'],
   imageBlock: ['caption'],
   fullWidthImageBlock: ['caption'],
@@ -55,6 +56,7 @@ const TRANSLATED_FIELDS = {
 const MAX_LENGTH = {
   'collectionItem.shortDescription': 200,
   'fullWidthImageBlock.caption': 80,
+  'pageHero.heading': 400,
   'callout.heading': 60,
   'callout.text': 200,
   'homeHeroItem.heading': 40,

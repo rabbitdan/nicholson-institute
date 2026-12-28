@@ -1,5 +1,5 @@
 import {defineField, defineType} from 'sanity'
-import {altTextField} from '../fields'
+import {altTextField, cornerOptions} from '../fields'
 
 export const fullWidthImageBlock = defineType({
   name: 'fullWidthImageBlock',
@@ -19,12 +19,7 @@ export const fullWidthImageBlock = defineType({
       title: 'Caption position',
       type: 'string',
       options: {
-        list: [
-          {title: 'Top left', value: 'top-left'},
-          {title: 'Top right', value: 'top-right'},
-          {title: 'Bottom left', value: 'bottom-left'},
-          {title: 'Bottom right', value: 'bottom-right'},
-        ],
+        list: cornerOptions,
         layout: 'radio',
       },
       initialValue: 'bottom-left',

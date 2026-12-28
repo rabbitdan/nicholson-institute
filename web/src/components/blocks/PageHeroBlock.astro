@@ -1,0 +1,85 @@
+---
+// Edge to edge image, 30rem tall, with a square text box in one corner.
+// `title` is passed only for the first block on a page, and becomes the page's h1.
+import CtaButton from './CtaButton.astro'
+
+type Props = {
+  title?: string | null
+  heading: string | null
+  image: { alt: string | null; url: string } | null
+  link: { label: string; linkType: 'external' | 'internal'; url: string | null; slug: string | null } | null
+  position: string | null
+  language: string
+}
+
+const { title, heading, image, link, position, language } = Astro.props
+---
+
+<section class:list={['hero', `hero--${position ?? 'bottom-left'}`]}>
+  {image?.url && <img src={`${image.url}?w=2000`} alt={image.alt ?? ''} />}
+  {
+    (title || heading || link) && (
+      <div class="box">
+        {title && <h1>{title}</h1>}
+        {heading && (title ? <p>{heading}</p> : <h2>{heading}</h2>)}
+        {link && <CtaButton {...link} language={language} />}
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    box-sizing: border-box;
+    min-height: 30rem; /* grows if the text needs more room */
+    padding: var(--space-4);
+  }
+
+  .hero--top-left,
+  .hero--top-right {
+    align-items: flex-start;
+  }
+
+  .hero--top-right,
+  .hero--bottom-right {
+    justify-content: flex-end;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .box {
+    /* The button draws itself from these, so it stays visible on the dark box. */
+    --page-text: var(--white);
+    --page-bg: var(--black);
+    position: relative;
+    box-sizing: border-box;
+    width: 16.8rem;
+    max-width: calc(100% - 2 * var(--space-8));
+    min-height: 16.8rem;
+    margin: var(--space-8);
+    padding: var(--space-3);
+    /* Darker than the image captions so small white text stays readable. */
+    background: color-mix(in srgb, var(--black) 75%, transparent);
+    border: 1rem solid var(--white);
+    box-shadow: 0 0 0 1rem color-mix(in srgb, var(--black) 75%, transparent);
+    color: var(--white);
+  }
+
+  h1,
+  h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+</style>

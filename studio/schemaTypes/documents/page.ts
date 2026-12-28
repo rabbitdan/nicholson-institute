@@ -15,6 +15,7 @@ export const page = defineType({
       name: 'content',
       type: 'array',
       of: [
+        defineArrayMember({type: 'pageHero'}),
         defineArrayMember({type: 'richText'}),
         defineArrayMember({type: 'imageBlock'}),
         defineArrayMember({type: 'fullWidthImageBlock'}),
