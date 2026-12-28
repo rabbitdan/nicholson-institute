@@ -6,6 +6,8 @@ import FullWidthImageBlock from './blocks/FullWidthImageBlock.astro'
 import TextMediaBlock from './blocks/TextMediaBlock.astro'
 import CalloutBlock from './blocks/CalloutBlock.astro'
 import CtaButton from './blocks/CtaButton.astro'
+import OnThisPage from './OnThisPage.astro'
+import { getSections } from '../lib/portableText'
 import EventsCalendar from './EventsCalendar.astro'
 import CollectionHighlightBlock from './blocks/CollectionHighlightBlock.astro'
 import type { PAGE_QUERY_RESULT } from '../../sanity.types'
@@ -19,6 +21,30 @@ type Props = {
 const { page, language } = Astro.props
 // A hero as the first block takes over the page title and the old hero image.
 const startsWithHero = page.content?.[0]?._type === 'pageHero'
+
+// What "On this page" calls a block: its heading, or the first Heading 2 of its text.
+// Blocks without either, and lists with nothing to show, are left out.
+type Block = NonNullable<NonNullable<PAGE_QUERY_RESULT>['content']>[number]
+
+function blockTitle(block: Block) {
+  switch (block._type) {
+    case 'richText':
+    case 'textMedia':
+      return getSections(block.body)[0]?.text
+    case 'callout':
+      return block.heading
+    case 'eventList':
+      return block.events?.slice(0, block.limit ?? 3).length ? block.heading : null
+    case 'collectionHighlight':
+      return block.items?.length ? block.heading : null
+  }
+}
+
+// The list goes below the first block, so only the blocks after it are listed.
+const sections = (page.content ?? []).slice(1).flatMap((block) => {
+  const title = blockTitle(block)
+  return title ? [{ id: `block-${block._key}`, title }] : []
+})
 ---
 
 <article class="page">
@@ -26,26 +52,35 @@ const startsWithHero = page.content?.[0]?._type === 'pageHero'
   {!startsWithHero && <h1>{page.title}</h1>}
   {
     page.content?.map((block, index) => {
-      switch (block._type) {
-        case 'pageHero':
-          return <PageHeroBlock title={index === 0 ? page.title : null} heading={block.heading} image={block.image} link={block.link} position={block.position} language={language} />
-        case 'richText':
-          return <RichTextBlock body={block.body} />
-        case 'imageBlock':
-          return <ImageBlock image={block.image} caption={block.caption} />
-        case 'textMedia':
-          return <TextMediaBlock body={block.body} image={block.image} columnWidth={block.columnWidth} />
-        case 'fullWidthImageBlock':
-          return <FullWidthImageBlock image={block.image} caption={block.caption} position={block.captionPosition} />
-        case 'callout':
-          return <CalloutBlock heading={block.heading} text={block.text} image={block.image} />
-        case 'ctaButton':
-          return <CtaButton label={block.label} linkType={block.linkType} url={block.url} slug={block.slug} language={language} />
-        case 'eventList':
-          return <EventsCalendar heading={block.heading} events={block.events?.slice(0, block.limit ?? 3) ?? null} language={language} />
-        case 'collectionHighlight':
-          return <CollectionHighlightBlock heading={block.heading} items={block.items} language={language} />
-      }
+      const element = (() => {
+        switch (block._type) {
+          case 'pageHero':
+            return <PageHeroBlock title={index === 0 ? page.title : null} heading={block.heading} image={block.image} link={block.link} position={block.position} language={language} />
+          case 'richText':
+            return <RichTextBlock body={block.body} />
+          case 'imageBlock':
+            return <ImageBlock image={block.image} caption={block.caption} />
+          case 'textMedia':
+            return <TextMediaBlock body={block.body} image={block.image} columnWidth={block.columnWidth} />
+          case 'fullWidthImageBlock':
+            return <FullWidthImageBlock image={block.image} caption={block.caption} position={block.captionPosition} />
+          case 'callout':
+            return <CalloutBlock heading={block.heading} text={block.text} image={block.image} />
+          case 'ctaButton':
+            return <CtaButton label={block.label} linkType={block.linkType} url={block.url} slug={block.slug} language={language} />
+          case 'eventList':
+            return <EventsCalendar heading={block.heading} events={block.events?.slice(0, block.limit ?? 3) ?? null} language={language} />
+          case 'collectionHighlight':
+            return <CollectionHighlightBlock heading={block.heading} items={block.items} language={language} />
+        }
+      })()
+      const section = sections.find(({ id }) => id === `block-${block._key}`)
+      return (
+        <>
+          {section ? <div id={section.id}>{element}</div> : element}
+          {index === 0 && <OnThisPage sections={sections} />}
+        </>
+      )
     })
   }
 </article>

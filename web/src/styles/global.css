@@ -22,6 +22,12 @@ body {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Scroll anchoring would move the page back under 200px as the header shrinks, so it flickers. */
 html {
   overflow-anchor: none;

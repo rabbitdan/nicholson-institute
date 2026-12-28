@@ -1,0 +1,73 @@
+---
+// Jump links to the titled blocks of a page (Figma "On this page").
+// TODO: the label is English in every language, like the site's other fixed text.
+type Props = {
+  sections: { id: string; title: string }[]
+}
+
+const { sections } = Astro.props
+---
+
+{
+  sections.length > 0 && (
+    <nav class="on-this-page surface surface--paper" aria-labelledby="on-this-page-label">
+      <p id="on-this-page-label">On this page</p>
+      <ul>
+        {sections.map((section) => (
+          <li>
+            <a href={`#${section.id}`}>
+              <span class="title">{section.title}</span>
+              <span class="arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .on-this-page {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) 2.75rem; /* 44px in the design */
+    padding: 1.25rem min(6.25rem, 5vw); /* 20px 100px in the design */
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) 2.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: var(--target-min);
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+
+  /* The title is underlined, the arrow is not. */
+  .title {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .arrow {
+    font-size: 1.125rem;
+  }
+</style>
