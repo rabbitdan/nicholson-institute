@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 // Astro imports images as { src, width, height }, so the templates use `.src`.
 import logo from '../assets/images/nicholson-logo.svg'
 import chevron from '../assets/images/chevron-down.svg'
@@ -48,20 +48,63 @@ function onPickerKeydown(event: KeyboardEvent) {
 function onPickerFocusout(event: FocusEvent) {
   if (!picker.value?.contains(event.relatedTarget as Node | null)) closePicker()
 }
+
+// Shrink once the page is scrolled past 200px. The margin makes up the lost height, so
+// the page does not jump (which could scroll back under 200px and flicker).
+const header = ref<HTMLElement | null>(null)
+const shrunk = ref(false)
+let fullHeight = 0
+
+const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => {
+  const element = header.value!
+  element.style.marginBottom = `${Math.max(0, fullHeight - element.getBoundingClientRect().height)}px`
+})
+
+function onScroll() {
+  const next = window.scrollY > 200
+  if (next && !shrunk.value && !parseFloat(header.value!.style.marginBottom)) {
+    fullHeight = header.value!.getBoundingClientRect().height
+  }
+  shrunk.value = next
+}
+
+// Drop any leftover margin, e.g. if the window was resized while shrunk.
+function onTransitionEnd() {
+  if (!shrunk.value) fullHeight = 0
+  if (!shrunk.value) header.value!.style.marginBottom = ''
+}
+
+onMounted(() => {
+  onScroll()
+  resizeObserver?.observe(header.value!)
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  resizeObserver?.disconnect()
+  window.removeEventListener('scroll', onScroll)
+})
 </script>
 
 <template>
-  <header class="site-header">
+  <header
+    ref="header"
+    class="site-header"
+    :class="{ 'is-shrunk': shrunk }"
+    @transitionend="onTransitionEnd"
+  >
     <a
       :href="`/${language}`"
       class="logo"
     >
-      <img
-        :src="logo.src"
-        alt="The Nicholson Institute: Library, Museum, Art Gallery. Home"
-        width="987"
-        height="339"
-      >
+      <span class="logo-window">
+        <img
+          :src="logo.src"
+          alt="The Nicholson Institute: Library, Museum, Art Gallery. Home"
+          width="987"
+          height="339"
+        >
+      </span>
     </a>
 
     <div class="header-right">
@@ -139,12 +182,21 @@ function onPickerFocusout(event: FocusEvent) {
   gap: 1rem 2rem;
   background: var(--page-bg);
   color: var(--page-text);
-  padding: 0 0 var(--space-2);
+  padding: 0;
+}
+
+/* Not on phones: the wrapped navigation would cover too much of the screen. */
+@media (min-width: 48em) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
 }
 
 .logo {
   display: block;
-  width: clamp(10rem, 30vw, 22rem);
+  --art-width: clamp(10rem, 30vw, 22rem);
   /* Equal to the gutter, so the space around the artwork matches the screen edge on the left. */
   padding: var(--site-gutter);
   margin-inline-start: calc(-1 * var(--site-gutter));
@@ -172,10 +224,33 @@ function onPickerFocusout(event: FocusEvent) {
   filter: brightness(0) invert(1);
 }
 
+/* Clips the words off the right of the artwork when shrunk. */
+.logo-window {
+  display: block;
+  width: var(--art-width);
+  overflow: hidden;
+}
+
 .logo img {
   display: block;
-  width: 100%;
+  width: var(--art-width);
+  max-width: none;
   height: auto;
+}
+
+/* Only the tower (the first 330 of the SVG's 987 x 339 units): 60px tall, to match the language switcher. */
+.is-shrunk .logo {
+  --shrunk-width: calc(3.75rem * 987 / 339);
+  padding: var(--space-4);
+  margin-inline-start: calc(-1 * var(--space-4));
+}
+
+.is-shrunk .logo-window {
+  width: calc(var(--shrunk-width) * 330 / 987);
+}
+
+.is-shrunk .logo img {
+  width: var(--shrunk-width);
 }
 
 .header-right {
@@ -292,6 +367,15 @@ function onPickerFocusout(event: FocusEvent) {
   .nav-link,
   .picker-button {
     transition: background-color 0.15s;
+  }
+
+  .logo {
+    transition: padding 0.333s ease, margin 0.333s ease;
+  }
+
+  .logo-window,
+  .logo img {
+    transition: width 0.333s ease;
   }
 }
 </style>

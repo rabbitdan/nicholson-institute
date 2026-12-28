@@ -15,6 +15,18 @@ body {
   color: var(--page-text);
 }
 
+/* Keeps anchor targets and focused elements clear of the sticky header. */
+@media (min-width: 48em) {
+  html {
+    scroll-padding-top: 8rem;
+  }
+}
+
+/* Scroll anchoring would move the page back under 200px as the header shrinks, so it flickers. */
+html {
+  overflow-anchor: none;
+}
+
 .skip-link {
   position: absolute;
   left: 0.5rem;
