@@ -102,19 +102,20 @@ export const PAGE_QUERY = defineQuery(`
     content[]{
       _key,
       _type,
-      _type == "richText" => {body},
+      _type == "richText" => {sectionLabel, body},
       _type == "pageHero" => {
         heading,
         position,
         "image": image{alt, "url": coalesce(asset->url, "")},
         "link": link[0]{label, linkType, url, "slug": internal->slug.current}
       },
-      _type == "imageBlock" => {caption, "image": image{alt, "url": coalesce(asset->url, "")}},
-      _type == "fullWidthImageBlock" => {caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},
-      _type == "textMedia" => {body, imagePosition, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},
-      _type == "callout" => {heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},
+      _type == "imageBlock" => {sectionLabel, caption, "image": image{alt, "url": coalesce(asset->url, "")}},
+      _type == "fullWidthImageBlock" => {sectionLabel, caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},
+      _type == "textMedia" => {sectionLabel, body, imagePosition, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},
+      _type == "callout" => {sectionLabel, heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current},
       _type == "eventList" => {
+        sectionLabel,
         heading,
         limit,
         "events": *[
@@ -123,6 +124,7 @@ export const PAGE_QUERY = defineQuery(`
         ] | order(start asc)[0...12]{title, "slug": slug.current, sector, start, end, location}
       },
       _type == "collectionHighlight" => {
+        sectionLabel,
         heading,
         "items": items[]->{title, "slug": slug.current, "image": images[0]{alt, "url": coalesce(asset->url, "")}}
       }

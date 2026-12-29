@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {sectionLabelField} from '../fields'
 
 export const eventList = defineType({
   name: 'eventList',
@@ -6,6 +7,7 @@ export const eventList = defineType({
   type: 'object',
   description: 'Shows upcoming events. The frontend decides which events are upcoming.',
   fields: [
+    sectionLabelField((block) => Boolean(block.heading?.trim())),
     defineField({name: 'heading', type: 'string'}),
     defineField({
       name: 'sector',

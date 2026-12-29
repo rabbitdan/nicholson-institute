@@ -1,4 +1,5 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {hasHeading2, sectionLabelField} from '../fields'
 
 // Restricted block: headings, quote, lists, bold, italic and links. Reused by long descriptions.
 export const restrictedBlock = defineArrayMember({
@@ -42,6 +43,7 @@ export const richText = defineType({
   title: 'Rich text',
   type: 'object',
   fields: [
+    sectionLabelField(hasHeading2),
     defineField({
       name: 'body',
       type: 'array',

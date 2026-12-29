@@ -22,21 +22,25 @@ const { page, language } = Astro.props
 // A hero as the first block takes over the page title and the old hero image.
 const startsWithHero = page.content?.[0]?._type === 'pageHero'
 
-// What "On this page" calls a block: its heading, or the first Heading 2 of its text.
-// Blocks without either, and lists with nothing to show, are left out.
+// What "On this page" calls a block: its label, else its heading or the first Heading 2 of its text.
+// Blocks without any of these, and lists with nothing to show, are left out.
 type Block = NonNullable<NonNullable<PAGE_QUERY_RESULT>['content']>[number]
 
 function blockTitle(block: Block) {
+  const label = 'sectionLabel' in block ? block.sectionLabel?.trim() : undefined
   switch (block._type) {
     case 'richText':
     case 'textMedia':
-      return getSections(block.body)[0]?.text
+      return label || getSections(block.body)[0]?.text
     case 'callout':
-      return block.heading
+      return label || block.heading
     case 'eventList':
-      return block.events?.slice(0, block.limit ?? 3).length ? block.heading : null
+      return block.events?.slice(0, block.limit ?? 3).length ? label || block.heading : null
     case 'collectionHighlight':
-      return block.items?.length ? block.heading : null
+      return block.items?.length ? label || block.heading : null
+    case 'imageBlock':
+    case 'fullWidthImageBlock':
+      return label
   }
 }
 
