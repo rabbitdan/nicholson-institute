@@ -49,6 +49,34 @@ function onPickerFocusout(event: FocusEvent) {
   if (!picker.value?.contains(event.relatedTarget as Node | null)) closePicker()
 }
 
+// The condensed "On this page" box. It copies the links of the page's full bar, and shows once
+// that bar has scrolled away under the header.
+const jumpLinks = ref<{ href: string; title: string }[]>([])
+const jumpOpen = ref(false)
+const jump = ref<HTMLElement | null>(null)
+
+function updateJumpLinks() {
+  const bar = document.querySelector('.on-this-page')
+  const passed = bar && bar.getBoundingClientRect().bottom < header.value!.getBoundingClientRect().bottom
+  jumpLinks.value = passed
+    ? [...bar.querySelectorAll('a')].map((a) => ({
+        href: a.getAttribute('href')!,
+        title: a.querySelector('.title')!.textContent!,
+      }))
+    : []
+  if (!passed) jumpOpen.value = false
+}
+
+function onJumpKeydown(event: KeyboardEvent) {
+  if (event.key !== 'Escape' || !jumpOpen.value) return
+  jumpOpen.value = false
+  jump.value?.querySelector('button')?.focus()
+}
+
+function onJumpFocusout(event: FocusEvent) {
+  if (!jump.value?.contains(event.relatedTarget as Node | null)) jumpOpen.value = false
+}
+
 // Shrink once the page is scrolled past 200px. The margin makes up the lost height, so
 // the page does not jump (which could scroll back under 200px and flicker).
 const header = ref<HTMLElement | null>(null)
@@ -66,6 +94,7 @@ function onScroll() {
     fullHeight = header.value!.getBoundingClientRect().height
   }
   shrunk.value = next
+  updateJumpLinks()
 }
 
 // Drop any leftover margin, e.g. if the window was resized while shrunk.
@@ -106,6 +135,41 @@ onUnmounted(() => {
         >
       </span>
     </a>
+
+    <nav
+      v-if="jumpLinks.length"
+      ref="jump"
+      class="jump surface surface--blue-sky"
+      aria-label="On this page"
+      @keydown="onJumpKeydown"
+      @focusout="onJumpFocusout"
+    >
+      <button
+        type="button"
+        class="jump-button"
+        :aria-expanded="jumpOpen"
+        aria-controls="jump-list"
+        @click="jumpOpen = !jumpOpen"
+      >
+        On this page <span aria-hidden="true">↓</span>
+      </button>
+
+      <ul
+        v-show="jumpOpen"
+        id="jump-list"
+        class="jump-list surface surface--blue-sky"
+      >
+        <li
+          v-for="link in jumpLinks"
+          :key="link.href"
+        >
+          <a
+            :href="link.href"
+            @click="jumpOpen = false"
+          >{{ link.title }}</a>
+        </li>
+      </ul>
+    </nav>
 
     <div class="header-right">
       <nav aria-label="Main">
@@ -253,6 +317,50 @@ onUnmounted(() => {
   width: var(--shrunk-width);
 }
 
+.jump {
+  position: relative;
+  display: none;
+  width: 15rem; /* shared by the box and its list */
+}
+
+/* Only where the header is sticky. */
+@media (min-width: 48em) {
+  .jump {
+    display: flex;
+  }
+}
+
+.jump-button {
+  flex: 1;
+  min-height: 3.75rem; /* the height of the tower */
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.jump-list {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jump-list a {
+  display: block;
+  padding: 0.75rem var(--space-4);
+  text-decoration: none;
+}
+
 .header-right {
   display: flex;
   flex-wrap: wrap;
@@ -367,6 +475,17 @@ onUnmounted(() => {
   .nav-link,
   .picker-button {
     transition: background-color 0.15s;
+  }
+
+  /* Starts across the free width of the header, then condenses. */
+  .jump {
+    animation: condense 0.333s ease;
+  }
+
+  @keyframes condense {
+    from {
+      flex-grow: 1;
+    }
   }
 
   .logo {

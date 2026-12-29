@@ -20,7 +20,6 @@ Ratios use the WCAG formula. Body text needs 4.5 for AA and 7 for AAA. Large tex
 |---|---|---|---|---|---|
 | White `#fefefe` | `surface--white` | black | 17.26 | AAA | AAA |
 | Black `#1a1a1a` | `surface--black` | white | 17.26 | AAA | AAA |
-| Paper `#f8f4ef` | `surface--paper` | brick | 12.78 | AAA | AAA |
 | Blue sky `#7eafd4` | `surface--blue-sky` | black | 7.43 | AAA | AAA |
 | Sunlight `#f3bc1b` | `surface--sunlight` | black | 9.96 | AAA | AAA |
 | Pink clay `#fabbab` | `surface--pink-clay` | black | 10.58 | AAA | AAA |

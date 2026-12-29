@@ -10,7 +10,7 @@ const { sections } = Astro.props
 
 {
   sections.length > 0 && (
-    <nav class="on-this-page surface surface--paper" aria-labelledby="on-this-page-label">
+    <nav class="on-this-page surface surface--blue-sky" aria-labelledby="on-this-page-label">
       <p id="on-this-page-label">On this page</p>
       <ul>
         {sections.map((section) => (
@@ -61,10 +61,10 @@ const { sections } = Astro.props
     text-decoration: none;
   }
 
-  /* The title is underlined, the arrow is not. */
-  .title {
-    text-decoration: underline 1px;
-    text-underline-offset: 0.2em;
+  @media (min-width: 64em) {
+    a {
+      padding-inline: var(--space-4);
+    }
   }
 
   .arrow {

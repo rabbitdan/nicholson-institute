@@ -121,11 +121,6 @@ a:not(.button, .booking, .surface, .items a):hover {
   --surface-accent: var(--brick);
   --surface-level: AAA;
 }
-.surface--paper {
-  --surface-bg: var(--paper);
-  --surface-fg: var(--brick);
-  --surface-level: AAA;
-}
 .surface--black {
   --surface-bg: var(--black);
   --surface-fg: var(--white);
