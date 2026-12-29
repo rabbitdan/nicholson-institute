@@ -1,12 +1,12 @@
 import {defineField, defineType} from 'sanity'
-import {altTextField, sectionLabelField} from '../fields'
+import {altTextField, onThisPageFields} from '../fields'
 
 export const imageBlock = defineType({
   name: 'imageBlock',
   title: 'Image',
   type: 'object',
   fields: [
-    sectionLabelField(() => false),
+    ...onThisPageFields(() => false, false),
     defineField({
       name: 'image',
       type: 'image',

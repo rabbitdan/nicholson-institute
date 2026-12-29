@@ -102,20 +102,20 @@ export const PAGE_QUERY = defineQuery(`
     content[]{
       _key,
       _type,
-      _type == "richText" => {sectionLabel, body},
+      _type == "richText" => {showInOnThisPage, sectionLabel, body},
       _type == "pageHero" => {
         heading,
         position,
         "image": image{alt, "url": coalesce(asset->url, "")},
         "link": link[0]{label, linkType, url, "slug": internal->slug.current}
       },
-      _type == "imageBlock" => {sectionLabel, caption, "image": image{alt, "url": coalesce(asset->url, "")}},
-      _type == "fullWidthImageBlock" => {sectionLabel, caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},
-      _type == "textMedia" => {sectionLabel, body, imagePosition, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},
-      _type == "callout" => {sectionLabel, heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},
+      _type == "imageBlock" => {showInOnThisPage, sectionLabel, caption, "image": image{alt, "url": coalesce(asset->url, "")}},
+      _type == "fullWidthImageBlock" => {showInOnThisPage, sectionLabel, caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},
+      _type == "textMedia" => {showInOnThisPage, sectionLabel, body, imagePosition, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},
+      _type == "callout" => {showInOnThisPage, sectionLabel, heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current},
       _type == "eventList" => {
-        sectionLabel,
+        showInOnThisPage, sectionLabel,
         heading,
         limit,
         "events": *[
@@ -124,7 +124,7 @@ export const PAGE_QUERY = defineQuery(`
         ] | order(start asc)[0...12]{title, "slug": slug.current, sector, start, end, location}
       },
       _type == "collectionHighlight" => {
-        sectionLabel,
+        showInOnThisPage, sectionLabel,
         heading,
         "items": items[]->{title, "slug": slug.current, "image": images[0]{alt, "url": coalesce(asset->url, "")}}
       }

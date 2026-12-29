@@ -1,12 +1,12 @@
 import {defineField, defineType} from 'sanity'
-import {altTextField, cornerOptions, sectionLabelField} from '../fields'
+import {altTextField, cornerOptions, onThisPageFields} from '../fields'
 
 export const fullWidthImageBlock = defineType({
   name: 'fullWidthImageBlock',
   title: 'Full width image',
   type: 'object',
   fields: [
-    sectionLabelField(() => false),
+    ...onThisPageFields(() => false, false),
     defineField({
       name: 'image',
       type: 'image',

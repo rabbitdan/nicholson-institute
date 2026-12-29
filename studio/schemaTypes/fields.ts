@@ -76,6 +76,39 @@ export const hasHeading2 = (block: Record<string, any>) =>
     ),
   )
 
+// Whether a block is in the page's "On this page" list, and what it is called there. The label is
+// required only when there is nothing else to call it: `hasFallback` says whether there is a heading.
+// `onByDefault` also covers blocks saved without a setting; PageView.astro applies the same defaults.
+export const onThisPageFields = (
+  hasFallback: (block: Record<string, any>) => boolean,
+  onByDefault = true,
+) => {
+  const isOff = (block: Record<string, any>) => !(block.showInOnThisPage ?? onByDefault)
+  return [
+    defineField({
+      name: 'showInOnThisPage',
+      title: 'Show in On this page',
+      type: 'boolean',
+      initialValue: onByDefault,
+    }),
+    defineField({
+      name: 'sectionLabel',
+      title: 'On this page label',
+      description: 'Leave empty to use the heading. Required if the block has no heading.',
+      type: 'string',
+      hidden: ({parent}) => isOff(parent ?? {}),
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const block = context.parent as Record<string, any>
+          // The list sits below the first block, so that block is never in it.
+          const content = context.document?.content as {_key: string}[] | undefined
+          if (value?.trim() || isOff(block) || content?.[0]?._key === block._key) return true
+          return hasFallback(block) || 'Required: this block has no heading'
+        }),
+    }),
+  ]
+}
+
 // The corner of an image that a caption or text box sits in.
 export const cornerOptions = [
   {title: 'Top left', value: 'top-left'},
@@ -83,21 +116,3 @@ export const cornerOptions = [
   {title: 'Bottom left', value: 'bottom-left'},
   {title: 'Bottom right', value: 'bottom-right'},
 ]
-
-// The block's name in the page's "On this page" list. Required only when there is nothing else to
-// call it: `hasFallback` says whether the block has a heading to use instead.
-export const sectionLabelField = (hasFallback: (block: Record<string, any>) => boolean) =>
-  defineField({
-    name: 'sectionLabel',
-    title: 'On this page label',
-    description: 'Leave empty to use the heading. Required if the block has no heading.',
-    type: 'string',
-    validation: (rule) =>
-      rule.custom((value, context) => {
-        const block = context.parent as Record<string, any>
-        // The list sits below the first block, so that block is never in it.
-        const content = context.document?.content as {_key: string}[] | undefined
-        if (value?.trim() || content?.[0]?._key === block._key || hasFallback(block)) return true
-        return 'Required: this block has no heading'
-      }),
-  })

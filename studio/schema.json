@@ -577,6 +577,13 @@
             "value": "eventList"
           }
         },
+        "showInOnThisPage": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        },
         "sectionLabel": {
           "type": "objectAttribute",
           "value": {
@@ -664,6 +671,13 @@
             "type": "string",
             "value": "collectionHighlight"
           }
+        },
+        "showInOnThisPage": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
         },
         "sectionLabel": {
           "type": "objectAttribute",
@@ -789,6 +803,13 @@
             "value": "callout"
           }
         },
+        "showInOnThisPage": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        },
         "sectionLabel": {
           "type": "objectAttribute",
           "value": {
@@ -879,6 +900,13 @@
             "type": "string",
             "value": "textMedia"
           }
+        },
+        "showInOnThisPage": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
         },
         "sectionLabel": {
           "type": "objectAttribute",
@@ -1166,6 +1194,13 @@
             "value": "fullWidthImageBlock"
           }
         },
+        "showInOnThisPage": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        },
         "sectionLabel": {
           "type": "objectAttribute",
           "value": {
@@ -1275,6 +1310,13 @@
             "value": "imageBlock"
           }
         },
+        "showInOnThisPage": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        },
         "sectionLabel": {
           "type": "objectAttribute",
           "value": {
@@ -1358,6 +1400,13 @@
             "type": "string",
             "value": "richText"
           }
+        },
+        "showInOnThisPage": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
         },
         "sectionLabel": {
           "type": "objectAttribute",

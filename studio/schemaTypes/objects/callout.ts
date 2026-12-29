@@ -1,5 +1,5 @@
 import {defineField, defineType} from 'sanity'
-import {imageField, sectionLabelField} from '../fields'
+import {imageField, onThisPageFields} from '../fields'
 
 // The "square" brand device: short key information, optionally with an image.
 export const callout = defineType({
@@ -7,7 +7,7 @@ export const callout = defineType({
   title: 'Callout',
   type: 'object',
   fields: [
-    sectionLabelField((block) => Boolean(block.heading?.trim())),
+    ...onThisPageFields((block) => Boolean(block.heading?.trim())),
     defineField({name: 'heading', type: 'string', validation: (rule) => rule.required().max(60)}),
     defineField({name: 'text', type: 'text', rows: 3, validation: (rule) => rule.required().max(200)}),
     imageField('image', 'Image (optional)'),

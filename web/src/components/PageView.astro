@@ -23,10 +23,13 @@ const { page, language } = Astro.props
 const startsWithHero = page.content?.[0]?._type === 'pageHero'
 
 // What "On this page" calls a block: its label, else its heading or the first Heading 2 of its text.
-// Blocks without any of these, and lists with nothing to show, are left out.
+// Blocks switched off or without any of these, and lists with nothing to show, are left out.
+// Image blocks are off unless switched on; the rest are on unless switched off (as in the Studio).
 type Block = NonNullable<NonNullable<PAGE_QUERY_RESULT>['content']>[number]
 
 function blockTitle(block: Block) {
+  const isImage = block._type === 'imageBlock' || block._type === 'fullWidthImageBlock'
+  if ('showInOnThisPage' in block && !(block.showInOnThisPage ?? !isImage)) return null
   const label = 'sectionLabel' in block ? block.sectionLabel?.trim() : undefined
   switch (block._type) {
     case 'richText':

@@ -1,12 +1,12 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {sectionLabelField} from '../fields'
+import {onThisPageFields} from '../fields'
 
 export const collectionHighlight = defineType({
   name: 'collectionHighlight',
   title: 'Collection highlight',
   type: 'object',
   fields: [
-    sectionLabelField((block) => Boolean(block.heading?.trim())),
+    ...onThisPageFields((block) => Boolean(block.heading?.trim())),
     defineField({name: 'heading', type: 'string'}),
     defineField({
       name: 'items',

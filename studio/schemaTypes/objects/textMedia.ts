@@ -1,5 +1,5 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {altTextField, hasHeading2, sectionLabelField} from '../fields'
+import {altTextField, hasHeading2, onThisPageFields} from '../fields'
 import {restrictedBlock} from './richText'
 
 // Text and image side by side. columnWidth is "text-image" as percentages.
@@ -8,7 +8,7 @@ export const textMedia = defineType({
   title: 'Text and image',
   type: 'object',
   fields: [
-    sectionLabelField(hasHeading2),
+    ...onThisPageFields(hasHeading2),
     defineField({
       name: 'body',
       type: 'array',
