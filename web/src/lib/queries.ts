@@ -111,7 +111,7 @@ export const PAGE_QUERY = defineQuery(`
       },
       _type == "imageBlock" => {caption, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "fullWidthImageBlock" => {caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},
-      _type == "textMedia" => {body, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},
+      _type == "textMedia" => {body, imagePosition, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "callout" => {heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current},
       _type == "eventList" => {

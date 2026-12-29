@@ -61,7 +61,7 @@ const sections = (page.content ?? []).slice(1).flatMap((block) => {
           case 'imageBlock':
             return <ImageBlock image={block.image} caption={block.caption} />
           case 'textMedia':
-            return <TextMediaBlock body={block.body} image={block.image} columnWidth={block.columnWidth} />
+            return <TextMediaBlock body={block.body} image={block.image} columnWidth={block.columnWidth} imagePosition={block.imagePosition} />
           case 'fullWidthImageBlock':
             return <FullWidthImageBlock image={block.image} caption={block.caption} position={block.captionPosition} />
           case 'callout':

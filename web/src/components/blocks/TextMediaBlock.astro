@@ -2,13 +2,14 @@
 import { portableTextToHtml } from '../../lib/portableText'
 
 // Text and image in two columns. columnWidth is "text-image" percentages, e.g. "40-60".
-// Stacked (text first) on small screens.
-const { body, image, columnWidth } = Astro.props
+// imagePosition is "left" or "right" (default). Stacked (text first) on small screens.
+const { body, image, columnWidth, imagePosition } = Astro.props
 
 const [text, media] = (columnWidth ?? '50-50').split('-').map(Number)
+const imageLeft = imagePosition === 'left'
 ---
 
-<div class="text-media" style={`--text-fr: ${text}fr; --media-fr: ${media}fr`}>
+<div class:list={['text-media', { 'text-media--image-left': imageLeft }]} style={`--text-fr: ${text}fr; --media-fr: ${media}fr`}>
   <div class="text-media__text" set:html={portableTextToHtml(body)} />
   {image?.url && <img class="text-media__image" src={`${image.url}?w=1200`} alt={image.alt ?? ''} loading="lazy" />}
 </div>
@@ -24,6 +25,16 @@ const [text, media] = (columnWidth ?? '50-50').split('-').map(Number)
     .text-media {
       grid-template-columns: var(--text-fr) var(--media-fr);
       gap: var(--space-8);
+    }
+  }
+
+  @media (min-width: 48em) {
+    .text-media--image-left {
+      grid-template-columns: var(--media-fr) var(--text-fr);
+    }
+
+    .text-media--image-left .text-media__image {
+      order: -1;
     }
   }
 

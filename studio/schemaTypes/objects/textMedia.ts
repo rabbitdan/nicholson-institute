@@ -22,6 +22,20 @@ export const textMedia = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'imagePosition',
+      title: 'Image position',
+      description: 'Which side the image is on. On small screens it always sits below the text.',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'Left', value: 'left'},
+          {title: 'Right', value: 'right'},
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'right',
+    }),
+    defineField({
       name: 'columnWidth',
       title: 'Column width',
       description: 'How much of the width the text takes, and how much the image takes.',
