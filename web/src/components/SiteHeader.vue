@@ -139,7 +139,7 @@ onUnmounted(() => {
     <nav
       v-if="jumpLinks.length"
       ref="jump"
-      class="jump surface surface--blue-sky"
+      class="jump surface surface--brick"
       aria-label="On this page"
       @keydown="onJumpKeydown"
       @focusout="onJumpFocusout"
@@ -157,7 +157,7 @@ onUnmounted(() => {
       <ul
         v-show="jumpOpen"
         id="jump-list"
-        class="jump-list surface surface--blue-sky"
+        class="jump-list surface surface--brick"
       >
         <li
           v-for="link in jumpLinks"
