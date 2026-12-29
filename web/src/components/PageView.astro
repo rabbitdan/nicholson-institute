@@ -23,7 +23,7 @@ const { page, language } = Astro.props
 const startsWithHero = page.content?.[0]?._type === 'pageHero'
 
 // What "On this page" calls a block: its label, else its heading or the first Heading 2 of its text.
-// Blocks switched off or without any of these, and lists with nothing to show, are left out.
+// Blocks switched off or without any of these, and collection highlights with no items, are left out.
 // Image blocks are off unless switched on; the rest are on unless switched off (as in the Studio).
 type Block = NonNullable<NonNullable<PAGE_QUERY_RESULT>['content']>[number]
 
@@ -38,7 +38,7 @@ function blockTitle(block: Block) {
     case 'callout':
       return label || block.heading
     case 'eventList':
-      return block.events?.slice(0, block.limit ?? 3).length ? label || block.heading : null
+      return label || block.heading
     case 'collectionHighlight':
       return block.items?.length ? label || block.heading : null
     case 'imageBlock':
@@ -76,7 +76,7 @@ const sections = (page.content ?? []).slice(1).flatMap((block) => {
           case 'ctaButton':
             return <CtaButton label={block.label} linkType={block.linkType} url={block.url} slug={block.slug} language={language} />
           case 'eventList':
-            return <EventsCalendar heading={block.heading} events={block.events?.slice(0, block.limit ?? 3) ?? null} language={language} />
+            return <EventsCalendar heading={block.heading} upcoming={block.upcomingEvents ?? []} past={block.pastEvents ?? []} limit={block.limit ?? 3} language={language} />
           case 'collectionHighlight':
             return <CollectionHighlightBlock heading={block.heading} items={block.items} language={language} />
         }

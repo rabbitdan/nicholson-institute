@@ -93,7 +93,7 @@ export const EVENT_QUERY = defineQuery(`
 `)
 
 // The blocks are projected by type. GROQ slices must be constants, so the event list takes up to 12 (the
-// schema maximum) and the page applies the block's own limit.
+// schema maximum) of each and the page applies the block's own limit.
 export const PAGE_QUERY = defineQuery(`
   *[_type == "page" && language == $language && slug.current == $slug][0]{
     title,
@@ -118,10 +118,14 @@ export const PAGE_QUERY = defineQuery(`
         showInOnThisPage, sectionLabel,
         heading,
         limit,
-        "events": *[
+        "upcomingEvents": *[
           _type == "event" && language == $language && defined(slug.current) && end >= now()
           && (!defined(^.sector) || sector == ^.sector)
-        ] | order(start asc)[0...12]{title, "slug": slug.current, sector, start, end, location}
+        ] | order(start asc)[0...12]{title, "slug": slug.current, sector, start, end, location},
+        "pastEvents": *[
+          _type == "event" && language == $language && defined(slug.current) && end < now()
+          && (!defined(^.sector) || sector == ^.sector)
+        ] | order(start desc)[0...12]{title, "slug": slug.current, sector, start, end, location}
       },
       _type == "collectionHighlight" => {
         showInOnThisPage, sectionLabel,

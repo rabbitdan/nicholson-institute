@@ -1,13 +1,18 @@
 ---
-// A grid of upcoming events, one square per event. Each square links to the event page.
+// A grid of events, one square per event: upcoming first, then the most recent past ones. Each square links to the event page.
 // The sector only picks the colour (see DESIGN-SYSTEM.md, "Colour"); the CMS stores generic, museum or library.
 type Props = {
   heading: string | null
-  events: { title: string; slug: string; sector: string; start: string; end: string; location: string }[] | null
+  upcoming: CalendarEvent[]
+  past: CalendarEvent[]
+  limit: number
   language: string
 }
+type CalendarEvent = { title: string; slug: string; sector: string; start: string; end: string; location: string }
 
-const { heading, events, language } = Astro.props
+const { heading, upcoming, past, limit, language } = Astro.props
+// Upcoming come first, so hiding the past ones leaves exactly the upcoming list.
+const events = [...upcoming, ...past.map((event) => ({ ...event, isPast: true }))].slice(0, limit)
 
 // TODO: confirm the sector colours with the design. The order here follows CLAUDE.md (blue, red, green).
 const surfaces: Record<string, string> = {
@@ -16,11 +21,24 @@ const surfaces: Record<string, string> = {
   library: 'surface--greenscape',
 }
 
+const noEvents: Record<string, string> = {
+  en: 'No upcoming events',
+  de: 'Keine bevorstehenden Veranstaltungen',
+  ja: '今後のイベントはありません',
+}
+
+const upcomingOnly: Record<string, string> = {
+  en: 'Only show upcoming events',
+  de: 'Nur bevorstehende Veranstaltungen anzeigen',
+  ja: '今後のイベントのみ表示',
+}
+
 // Dates are shown in UK time, the venue's timezone, whatever the viewer's timezone is.
 const timeZone = 'Europe/London'
 
-function formatDate(start: string) {
-  return new Date(start).toLocaleDateString(language, { weekday: 'short', day: 'numeric', month: 'long', timeZone })
+// Past events get the year, so last year's don't read as this year's.
+function formatDate(start: string, year?: 'numeric') {
+  return new Date(start).toLocaleDateString(language, { weekday: 'short', day: 'numeric', month: 'long', year, timeZone })
 }
 
 function formatTime(start: string, end: string) {
@@ -30,15 +48,23 @@ function formatTime(start: string, end: string) {
 }
 ---
 
-{
-  events && events.length > 0 && (
-    <section class="events-calendar">
-      {heading && <h2>{heading}</h2>}
+<section class="events-calendar">
+  {heading && <h2>{heading}</h2>}
+  {
+    past.length > 0 && (
+      <label>
+        <input type="checkbox" autocomplete="off" /> {upcomingOnly[language] ?? upcomingOnly.en}
+      </label>
+    )
+  }
+  {upcoming.length === 0 && <p class:list={{ empty: past.length > 0 }}>{noEvents[language] ?? noEvents.en}</p>}
+  {
+    events.length > 0 && (
       <ul>
         {events.map((event) => (
-          <li>
+          <li data-past={'isPast' in event ? '' : undefined}>
             <a href={`/${language}/events/${event.slug}`} class={`surface ${surfaces[event.sector] ?? surfaces.generic}`}>
-              <time datetime={event.start}>{formatDate(event.start)}</time>
+              <time datetime={event.start}>{formatDate(event.start, 'isPast' in event ? 'numeric' : undefined)}</time>
               <h3>{event.title}</h3>
               <p>{formatTime(event.start, event.end)}</p>
               <p>{event.location}</p>
@@ -46,9 +72,9 @@ function formatTime(start: string, end: string) {
           </li>
         ))}
       </ul>
-    </section>
-  )
-}
+    )
+  }
+</section>
 
 <style>
   h2 {
@@ -57,6 +83,23 @@ function formatTime(start: string, end: string) {
     font-weight: 700;
     line-height: var(--leading-heading);
     text-transform: uppercase;
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  /* The toggle is CSS only: no script needed. */
+  .empty,
+  .events-calendar:has(input:checked) li[data-past] {
+    display: none;
+  }
+
+  .events-calendar:has(input:checked) .empty {
+    display: block;
   }
 
   ul {
