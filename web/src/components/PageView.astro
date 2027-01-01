@@ -111,6 +111,11 @@ const sections = (page.content ?? []).slice(1).flatMap((block) => {
     margin-top: -3rem;
   }
 
+  /* The same for the home grid, which follows the hidden title. */
+  .page > .visually-hidden:first-child + :global(.home-grid) {
+    margin-top: -3rem;
+  }
+
   .hero {
     display: block;
     width: 100%;

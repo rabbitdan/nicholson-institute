@@ -14,7 +14,7 @@ const { items, language } = Astro.props
 
 {
   items && items.length > 0 && (
-    <ul>
+    <ul class="home-grid">
       {items.map((item) => (
         <li>
           <a class="tile" href={(item.linkType === 'external' ? item.url : `/${language}/${item.slug}`) ?? undefined}>
