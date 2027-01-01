@@ -1,4 +1,5 @@
 ---
+import HomeHeroBlock from './blocks/HomeHeroBlock.astro'
 import PageHeroBlock from './blocks/PageHeroBlock.astro'
 import RichTextBlock from './blocks/RichTextBlock.astro'
 import ImageBlock from './blocks/ImageBlock.astro'
@@ -21,6 +22,8 @@ type Props = {
 const { page, language } = Astro.props
 // A hero as the first block takes over the page title and the old hero image.
 const startsWithHero = page.content?.[0]?._type === 'pageHero'
+// The home grid has no visible title in the design, but the page still needs an h1.
+const startsWithGrid = page.content?.[0]?._type === 'homeHero'
 
 // What "On this page" calls a block: its label, else its heading or the first Heading 2 of its text.
 // Blocks switched off or without any of these, and collection highlights with no items, are left out.
@@ -56,11 +59,13 @@ const sections = (page.content ?? []).slice(1).flatMap((block) => {
 
 <article class="page">
   {!startsWithHero && page.hero?.url && <img class="hero" src={`${page.hero.url}?w=1600`} alt={page.hero.alt ?? ''} />}
-  {!startsWithHero && <h1>{page.title}</h1>}
+  {!startsWithHero && <h1 class={startsWithGrid ? 'visually-hidden' : undefined}>{page.title}</h1>}
   {
     page.content?.map((block, index) => {
       const element = (() => {
         switch (block._type) {
+          case 'homeHero':
+            return <HomeHeroBlock items={block.items} language={language} />
           case 'pageHero':
             return <PageHeroBlock title={index === 0 ? page.title : null} heading={block.heading} image={block.image} link={block.link} position={block.position} language={language} />
           case 'richText':
@@ -120,5 +125,14 @@ const sections = (page.content ?? []).slice(1).flatMap((block) => {
     font-weight: 700;
     line-height: normal;
     text-transform: uppercase;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 </style>

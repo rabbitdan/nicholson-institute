@@ -2,12 +2,18 @@
 // Each query needs a unique name. Run `npm run typegen` after changing a query or the schema.
 import { defineQuery } from 'groq'
 
+// The path of an internal link, after /{language}/. Events are served under /events/.
+const LINK_PATH = `select(
+  internal->_type == "event" => "events/" + internal->slug.current,
+  internal->slug.current
+)`
+
 export const HEADER_NAVIGATION_QUERY = defineQuery(`
   *[_type == "header" && language == $language][0].navigation[]{
     label,
     linkType,
     url,
-    "slug": internal->slug.current
+    "slug": ${LINK_PATH}
   }
 `)
 
@@ -15,9 +21,9 @@ export const HEADER_NAVIGATION_QUERY = defineQuery(`
 export const FOOTER_QUERY = defineQuery(`
   *[_type == "footer" && language == $language][0]{
     address,
-    "legalLinks": legalLinks[]{label, linkType, url, "slug": internal->slug.current},
+    "legalLinks": legalLinks[]{label, linkType, url, "slug": ${LINK_PATH}},
     "navigation": *[_type == "header" && language == $language][0].navigation[]{
-      label, linkType, url, "slug": internal->slug.current
+      label, linkType, url, "slug": ${LINK_PATH}
     }
   }
 `)
@@ -103,17 +109,20 @@ export const PAGE_QUERY = defineQuery(`
       _key,
       _type,
       _type == "richText" => {showInOnThisPage, sectionLabel, body},
+      _type == "homeHero" => {
+        items[]{_key, heading, text, linkType, url, "slug": ${LINK_PATH}, "image": image{alt, "url": coalesce(asset->url, "")}}
+      },
       _type == "pageHero" => {
         heading,
         position,
         "image": image{alt, "url": coalesce(asset->url, "")},
-        "link": link[0]{label, linkType, url, "slug": internal->slug.current}
+        "link": link[0]{label, linkType, url, "slug": ${LINK_PATH}}
       },
       _type == "imageBlock" => {showInOnThisPage, sectionLabel, caption, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "fullWidthImageBlock" => {showInOnThisPage, sectionLabel, caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "textMedia" => {showInOnThisPage, sectionLabel, body, imagePosition, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},
       _type == "callout" => {showInOnThisPage, sectionLabel, heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},
-      _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current},
+      _type == "ctaButton" => {label, linkType, url, "slug": ${LINK_PATH}},
       _type == "eventList" => {
         showInOnThisPage, sectionLabel,
         heading,

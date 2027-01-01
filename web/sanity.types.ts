@@ -106,22 +106,6 @@ export type HomeHero = {
   >;
 };
 
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
-};
-
 export type EventList = {
   _type: "eventList";
   showInOnThisPage?: boolean;
@@ -437,6 +421,22 @@ export type CollectionIndex = {
   seo?: Seo;
 };
 
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
 export type SanityFileAssetReference = {
   _ref: string;
   _type: "reference";
@@ -585,6 +585,9 @@ export type Page = {
   content?: Array<
     | ({
         _key: string;
+      } & HomeHero)
+    | ({
+        _key: string;
       } & PageHero)
     | ({
         _key: string;
@@ -727,8 +730,6 @@ export type AllSanitySchemaTypes =
   | NavLink
   | HomeHeroItem
   | HomeHero
-  | SanityImageCrop
-  | SanityImageHotspot
   | EventList
   | CollectionItemReference
   | CollectionHighlight
@@ -751,6 +752,8 @@ export type AllSanitySchemaTypes =
   | Header
   | Tag
   | CollectionIndex
+  | SanityImageCrop
+  | SanityImageHotspot
   | SanityFileAssetReference
   | CollectionItem
   | Event
@@ -768,7 +771,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/src/lib/queries.ts
 // Variable: HEADER_NAVIGATION_QUERY
-// Query: *[_type == "header" && language == $language][0].navigation[]{    label,    linkType,    url,    "slug": internal->slug.current  }
+// Query: *[_type == "header" && language == $language][0].navigation[]{    label,    linkType,    url,    "slug": select(  internal->_type == "event" => "events/" + internal->slug.current,  internal->slug.current)  }
 export type HEADER_NAVIGATION_QUERY_RESULT = Array<{
   label: string;
   linkType: "external" | "internal";
@@ -778,7 +781,7 @@ export type HEADER_NAVIGATION_QUERY_RESULT = Array<{
 
 // Source: ../web/src/lib/queries.ts
 // Variable: FOOTER_QUERY
-// Query: *[_type == "footer" && language == $language][0]{    address,    "legalLinks": legalLinks[]{label, linkType, url, "slug": internal->slug.current},    "navigation": *[_type == "header" && language == $language][0].navigation[]{      label, linkType, url, "slug": internal->slug.current    }  }
+// Query: *[_type == "footer" && language == $language][0]{    address,    "legalLinks": legalLinks[]{label, linkType, url, "slug": select(  internal->_type == "event" => "events/" + internal->slug.current,  internal->slug.current)},    "navigation": *[_type == "header" && language == $language][0].navigation[]{      label, linkType, url, "slug": select(  internal->_type == "event" => "events/" + internal->slug.current,  internal->slug.current)    }  }
 export type FOOTER_QUERY_RESULT = {
   address: string;
   legalLinks: Array<{
@@ -904,7 +907,7 @@ export type EVENT_QUERY_RESULT = {
 
 // Source: ../web/src/lib/queries.ts
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && language == $language && slug.current == $slug][0]{    title,    sector,    "hero": hero{alt, "url": coalesce(asset->url, "")},    content[]{      _key,      _type,      _type == "richText" => {showInOnThisPage, sectionLabel, body},      _type == "pageHero" => {        heading,        position,        "image": image{alt, "url": coalesce(asset->url, "")},        "link": link[0]{label, linkType, url, "slug": internal->slug.current}      },      _type == "imageBlock" => {showInOnThisPage, sectionLabel, caption, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "fullWidthImageBlock" => {showInOnThisPage, sectionLabel, caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "textMedia" => {showInOnThisPage, sectionLabel, body, imagePosition, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "callout" => {showInOnThisPage, sectionLabel, heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current},      _type == "eventList" => {        showInOnThisPage, sectionLabel,        heading,        limit,        "upcomingEvents": *[          _type == "event" && language == $language && defined(slug.current) && end >= now()          && (!defined(^.sector) || sector == ^.sector)        ] | order(start asc)[0...12]{title, "slug": slug.current, sector, start, end, location},        "pastEvents": *[          _type == "event" && language == $language && defined(slug.current) && end < now()          && (!defined(^.sector) || sector == ^.sector)        ] | order(start desc)[0...12]{title, "slug": slug.current, sector, start, end, location}      },      _type == "collectionHighlight" => {        showInOnThisPage, sectionLabel,        heading,        "items": items[]->{title, "slug": slug.current, "image": images[0]{alt, "url": coalesce(asset->url, "")}}      }    }  }
+// Query: *[_type == "page" && language == $language && slug.current == $slug][0]{    title,    sector,    "hero": hero{alt, "url": coalesce(asset->url, "")},    content[]{      _key,      _type,      _type == "richText" => {showInOnThisPage, sectionLabel, body},      _type == "homeHero" => {        items[]{_key, heading, text, linkType, url, "slug": select(  internal->_type == "event" => "events/" + internal->slug.current,  internal->slug.current), "image": image{alt, "url": coalesce(asset->url, "")}}      },      _type == "pageHero" => {        heading,        position,        "image": image{alt, "url": coalesce(asset->url, "")},        "link": link[0]{label, linkType, url, "slug": select(  internal->_type == "event" => "events/" + internal->slug.current,  internal->slug.current)}      },      _type == "imageBlock" => {showInOnThisPage, sectionLabel, caption, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "fullWidthImageBlock" => {showInOnThisPage, sectionLabel, caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "textMedia" => {showInOnThisPage, sectionLabel, body, imagePosition, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "callout" => {showInOnThisPage, sectionLabel, heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},      _type == "ctaButton" => {label, linkType, url, "slug": select(  internal->_type == "event" => "events/" + internal->slug.current,  internal->slug.current)},      _type == "eventList" => {        showInOnThisPage, sectionLabel,        heading,        limit,        "upcomingEvents": *[          _type == "event" && language == $language && defined(slug.current) && end >= now()          && (!defined(^.sector) || sector == ^.sector)        ] | order(start asc)[0...12]{title, "slug": slug.current, sector, start, end, location},        "pastEvents": *[          _type == "event" && language == $language && defined(slug.current) && end < now()          && (!defined(^.sector) || sector == ^.sector)        ] | order(start desc)[0...12]{title, "slug": slug.current, sector, start, end, location}      },      _type == "collectionHighlight" => {        showInOnThisPage, sectionLabel,        heading,        "items": items[]->{title, "slug": slug.current, "image": images[0]{alt, "url": coalesce(asset->url, "")}}      }    }  }
 export type PAGE_QUERY_RESULT = {
   title: string;
   sector: "generic" | "library" | "museum";
@@ -984,6 +987,22 @@ export type PAGE_QUERY_RESULT = {
           alt: string;
           url: string | "";
         };
+      }
+    | {
+        _key: string;
+        _type: "homeHero";
+        items: Array<{
+          _key: string;
+          heading: string;
+          text: string | null;
+          linkType: "external" | "internal";
+          url: string | null;
+          slug: string | null;
+          image: {
+            alt: string;
+            url: string | "";
+          };
+        }>;
       }
     | {
         _key: string;
@@ -1107,8 +1126,8 @@ export type LEGAL_PAGE_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "header" && language == $language][0].navigation[]{\n    label,\n    linkType,\n    url,\n    "slug": internal->slug.current\n  }\n': HEADER_NAVIGATION_QUERY_RESULT;
-    '\n  *[_type == "footer" && language == $language][0]{\n    address,\n    "legalLinks": legalLinks[]{label, linkType, url, "slug": internal->slug.current},\n    "navigation": *[_type == "header" && language == $language][0].navigation[]{\n      label, linkType, url, "slug": internal->slug.current\n    }\n  }\n': FOOTER_QUERY_RESULT;
+    '\n  *[_type == "header" && language == $language][0].navigation[]{\n    label,\n    linkType,\n    url,\n    "slug": select(\n  internal->_type == "event" => "events/" + internal->slug.current,\n  internal->slug.current\n)\n  }\n': HEADER_NAVIGATION_QUERY_RESULT;
+    '\n  *[_type == "footer" && language == $language][0]{\n    address,\n    "legalLinks": legalLinks[]{label, linkType, url, "slug": select(\n  internal->_type == "event" => "events/" + internal->slug.current,\n  internal->slug.current\n)},\n    "navigation": *[_type == "header" && language == $language][0].navigation[]{\n      label, linkType, url, "slug": select(\n  internal->_type == "event" => "events/" + internal->slug.current,\n  internal->slug.current\n)\n    }\n  }\n': FOOTER_QUERY_RESULT;
     '\n  *[_type == "collectionItem" && language == $language && defined(slug.current)].slug.current\n': COLLECTION_ITEM_SLUGS_QUERY_RESULT;
     '\n  *[_type == "collectionItem" && language == $language && slug.current == $slug][0]{\n    title,\n    date,\n    author,\n    longDescription,\n    "relatedItems": relatedItems[]->{title, "slug": slug.current, shortDescription},\n    "images": images[]{alt, "url": coalesce(asset->url, "")},\n    "audioFiles": audioFiles[]{title, "url": coalesce(asset->url, "")}\n  }\n': COLLECTION_ITEM_QUERY_RESULT;
     '\n  *[_type == "collectionIndex" && language == $language][0]{title, intro}\n': COLLECTION_INDEX_QUERY_RESULT;
@@ -1117,7 +1136,7 @@ declare global {
     '\n  *[_type == "page" && language in $languages && slug.current == "home"].language\n': HOME_LANGUAGES_QUERY_RESULT;
     '\n  *[_type == "event" && language == $language && defined(slug.current)].slug.current\n': EVENT_SLUGS_QUERY_RESULT;
     '\n  *[_type == "event" && language == $language && slug.current == $slug][0]{\n    title,\n    sector,\n    start,\n    end,\n    location,\n    description,\n    bookingUrl,\n    "image": image{alt, "url": coalesce(asset->url, "")}\n  }\n': EVENT_QUERY_RESULT;
-    '\n  *[_type == "page" && language == $language && slug.current == $slug][0]{\n    title,\n    sector,\n    "hero": hero{alt, "url": coalesce(asset->url, "")},\n    content[]{\n      _key,\n      _type,\n      _type == "richText" => {showInOnThisPage, sectionLabel, body},\n      _type == "pageHero" => {\n        heading,\n        position,\n        "image": image{alt, "url": coalesce(asset->url, "")},\n        "link": link[0]{label, linkType, url, "slug": internal->slug.current}\n      },\n      _type == "imageBlock" => {showInOnThisPage, sectionLabel, caption, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "fullWidthImageBlock" => {showInOnThisPage, sectionLabel, caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "textMedia" => {showInOnThisPage, sectionLabel, body, imagePosition, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "callout" => {showInOnThisPage, sectionLabel, heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "ctaButton" => {label, linkType, url, "slug": internal->slug.current},\n      _type == "eventList" => {\n        showInOnThisPage, sectionLabel,\n        heading,\n        limit,\n        "upcomingEvents": *[\n          _type == "event" && language == $language && defined(slug.current) && end >= now()\n          && (!defined(^.sector) || sector == ^.sector)\n        ] | order(start asc)[0...12]{title, "slug": slug.current, sector, start, end, location},\n        "pastEvents": *[\n          _type == "event" && language == $language && defined(slug.current) && end < now()\n          && (!defined(^.sector) || sector == ^.sector)\n        ] | order(start desc)[0...12]{title, "slug": slug.current, sector, start, end, location}\n      },\n      _type == "collectionHighlight" => {\n        showInOnThisPage, sectionLabel,\n        heading,\n        "items": items[]->{title, "slug": slug.current, "image": images[0]{alt, "url": coalesce(asset->url, "")}}\n      }\n    }\n  }\n': PAGE_QUERY_RESULT;
+    '\n  *[_type == "page" && language == $language && slug.current == $slug][0]{\n    title,\n    sector,\n    "hero": hero{alt, "url": coalesce(asset->url, "")},\n    content[]{\n      _key,\n      _type,\n      _type == "richText" => {showInOnThisPage, sectionLabel, body},\n      _type == "homeHero" => {\n        items[]{_key, heading, text, linkType, url, "slug": select(\n  internal->_type == "event" => "events/" + internal->slug.current,\n  internal->slug.current\n), "image": image{alt, "url": coalesce(asset->url, "")}}\n      },\n      _type == "pageHero" => {\n        heading,\n        position,\n        "image": image{alt, "url": coalesce(asset->url, "")},\n        "link": link[0]{label, linkType, url, "slug": select(\n  internal->_type == "event" => "events/" + internal->slug.current,\n  internal->slug.current\n)}\n      },\n      _type == "imageBlock" => {showInOnThisPage, sectionLabel, caption, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "fullWidthImageBlock" => {showInOnThisPage, sectionLabel, caption, captionPosition, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "textMedia" => {showInOnThisPage, sectionLabel, body, imagePosition, columnWidth, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "callout" => {showInOnThisPage, sectionLabel, heading, text, "image": image{alt, "url": coalesce(asset->url, "")}},\n      _type == "ctaButton" => {label, linkType, url, "slug": select(\n  internal->_type == "event" => "events/" + internal->slug.current,\n  internal->slug.current\n)},\n      _type == "eventList" => {\n        showInOnThisPage, sectionLabel,\n        heading,\n        limit,\n        "upcomingEvents": *[\n          _type == "event" && language == $language && defined(slug.current) && end >= now()\n          && (!defined(^.sector) || sector == ^.sector)\n        ] | order(start asc)[0...12]{title, "slug": slug.current, sector, start, end, location},\n        "pastEvents": *[\n          _type == "event" && language == $language && defined(slug.current) && end < now()\n          && (!defined(^.sector) || sector == ^.sector)\n        ] | order(start desc)[0...12]{title, "slug": slug.current, sector, start, end, location}\n      },\n      _type == "collectionHighlight" => {\n        showInOnThisPage, sectionLabel,\n        heading,\n        "items": items[]->{title, "slug": slug.current, "image": images[0]{alt, "url": coalesce(asset->url, "")}}\n      }\n    }\n  }\n': PAGE_QUERY_RESULT;
     '\n  *[_type == "legalPage" && language in $languages && defined(slug.current)]{\n    language,\n    "slug": slug.current\n  }\n': LEGAL_PAGE_PATHS_QUERY_RESULT;
     '\n  *[_type == "legalPage" && language == $language && slug.current == $slug][0]{\n    title,\n    body,\n    "pdfUrl": pdf.asset->url\n  }\n': LEGAL_PAGE_QUERY_RESULT;
   }

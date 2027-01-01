@@ -1,0 +1,114 @@
+---
+// The home page grid of linked image tiles (Figma "content"). Box sizes are in cqw, taken from the
+// design's 749px wide tile, so the box scales with the tile.
+import type { PAGE_QUERY_RESULT } from '../../../sanity.types'
+
+type Block = Extract<NonNullable<NonNullable<PAGE_QUERY_RESULT>['content']>[number], { _type: 'homeHero' }>
+type Props = {
+  items: Block['items'] | null
+  language: string
+}
+
+const { items, language } = Astro.props
+---
+
+{
+  items && items.length > 0 && (
+    <ul>
+      {items.map((item) => (
+        <li>
+          <a class="tile" href={(item.linkType === 'external' ? item.url : `/${language}/${item.slug}`) ?? undefined}>
+            {item.image?.url && (
+              <img src={`${item.image.url}?w=1500&h=1000&fit=crop`} alt={item.image.alt ?? ''} width="750" height="500" />
+            )}
+            <div class="box">
+              <h2>{item.heading}</h2>
+              {item.text && <p>{item.text}</p>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48em) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64em) {
+    ul {
+      gap: var(--space-16);
+    }
+  }
+
+  li {
+    display: grid;
+  }
+
+  /* Image and box share one cell, so a long text makes the tile taller instead of spilling out. */
+  .tile {
+    display: grid;
+    container-type: inline-size;
+    text-decoration: none;
+  }
+
+  img,
+  .box {
+    grid-area: 1 / 1;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .box {
+    --surround: color-mix(in srgb, var(--black) 75%, transparent);
+    position: relative;
+    align-self: end;
+    justify-self: end;
+    box-sizing: border-box;
+    width: max(9rem, 33.4cqw);
+    min-height: max(9rem, 33.4cqw);
+    margin: 7.5cqw;
+    padding: max(var(--space-2), 1.5cqw) max(var(--space-2), 2.8cqw);
+    background: var(--surround);
+    border: max(0.5rem, 2cqw) solid var(--white);
+    box-shadow: 0 0 0 3.3cqw var(--surround);
+    color: var(--white);
+    overflow-wrap: anywhere;
+  }
+
+  .tile:hover .box {
+    --surround: color-mix(in srgb, var(--greenscape-hover) 90%, transparent);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(var(--text), 4.3cqw, 2rem);
+    font-weight: 700;
+    line-height: normal;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: var(--space-2) 0 0;
+    font-weight: 400;
+  }
+</style>
